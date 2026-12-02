@@ -11,7 +11,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Working on an issue
 
-1. Comment on the issue to say you'd like to work on it, and wait for a maintainer to assign it to you. This stops two people doing the same work.
+1. Comment on the issue to say you'd like to work on it, and wait for the maintainer to assign it to you. **Please don't start work or open a pull request until you're assigned.** This stops two people doing the same work. Pull requests for issues that aren't assigned to you may be closed.
 2. Fork the repo and create a branch from `main`, for example `feat/project-search` or `fix/search-empty-state`.
 3. Make your change. Keep pull requests small and focused on one issue.
 4. Add or update tests where it makes sense.
@@ -19,9 +19,11 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 If you get stuck, comment on the issue. Asking questions is welcome.
 
+If you can no longer work on an issue, comment to say so, and it will be unassigned so someone else can pick it up.
+
 ## Local setup
 
-The app hasn't been scaffolded yet (see the Foundation milestone). This section will be filled in as part of that work, with how to install dependencies, start the database and run the app and tests.
+The app hasn't been set up yet (see [#19](https://github.com/hannahro15/open-source-discovery-platform/issues/19) and [#22](https://github.com/hannahro15/open-source-discovery-platform/issues/22)). This section will be filled in as part of that work, with how to install dependencies, start the database and run the app and tests.
 
 ## Commit messages
 
