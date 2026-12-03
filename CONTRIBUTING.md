@@ -23,7 +23,49 @@ If you can no longer work on an issue, comment to say so, and it will be unassig
 
 ## Local setup
 
-The app hasn't been set up yet (see [#19](https://github.com/hannahro15/open-source-discovery-platform/issues/19) and [#22](https://github.com/hannahro15/open-source-discovery-platform/issues/22)). This section will be filled in as part of that work, with how to install dependencies, start the database and run the app and tests.
+### What you need
+
+- [Node.js](https://nodejs.org/) 20.9 or later (check with `node -v`)
+- [Git](https://git-scm.com/)
+
+### Run the app
+
+1. [Fork the repository](https://github.com/hannahro15/open-source-discovery-platform/fork), then clone your fork:
+
+   ```
+   git clone https://github.com/<your-username>/open-source-discovery-platform.git
+   cd open-source-discovery-platform
+   ```
+
+2. Install the dependencies:
+
+   ```
+   npm install
+   ```
+
+3. Start the app:
+
+   ```
+   npm run dev
+   ```
+
+4. Open http://localhost:3000 in your browser. Changes you make in `src/` show up straight away.
+
+### Before you open a pull request
+
+Check that these pass:
+
+```
+npm run lint
+npm run build
+```
+
+### Common problems
+
+- **`npm install` fails or the app won't start:** check your Node.js version with `node -v`. It needs to be 20.9 or later.
+- **Port 3000 is already in use:** stop the other app using it, or run `npm run dev -- -p 3001` and open http://localhost:3001 instead.
+
+The database setup and test commands will be added here once they exist (see [#22](https://github.com/hannahro15/open-source-discovery-platform/issues/22), [#25](https://github.com/hannahro15/open-source-discovery-platform/issues/25) and [#26](https://github.com/hannahro15/open-source-discovery-platform/issues/26)).
 
 ## Commit messages
 

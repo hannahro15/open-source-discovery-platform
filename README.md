@@ -13,6 +13,19 @@ An open source platform where maintainers list projects that need help, and deve
 - GitHub Actions
 - Vercel
 
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 20.9 or later.
+
+```
+git clone https://github.com/hannahro15/open-source-discovery-platform.git
+cd open-source-discovery-platform
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. For the full steps, including forking and common problems, see [Local setup](CONTRIBUTING.md#local-setup) in the contributing guide.
+
 ## Contributing
 
 Contributions are welcome, and first-time contributors especially so.
