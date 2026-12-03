@@ -2,6 +2,19 @@
 
 An open source platform where maintainers list projects that need help, and developers find projects and beginner-friendly issues to contribute to.
 
+> **Status:** early development. First-time contributors welcome.
+
+## Why this exists
+
+Small open source projects often struggle to get noticed. The big, popular projects take most of the attention, even when a smaller one would welcome help far more. At the same time, people who want to start contributing often don't know where to begin. This platform brings the two together, so small projects find contributors and newcomers find somewhere friendly to start.
+
+## Planned features
+
+- **Home page** with a "New and needs help" feed that puts small projects first, instead of the most popular ones
+- **Projects page** to search projects and filter by language, topic and the kind of help needed
+
+See all [open issues](https://github.com/hannahro15/open-source-discovery-platform/issues) for the full plan.
+
 ## Tech stack
 
 - Next.js
@@ -40,6 +53,10 @@ As the maintainer, I'll respond to and assign issues as soon as I can, but respo
 
 Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
+## Contributors
+
+Thank you to everyone who has contributed to this project. You can see them all on the [contributors page](https://github.com/hannahro15/open-source-discovery-platform/graphs/contributors).
+
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
