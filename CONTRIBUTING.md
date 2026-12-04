@@ -43,13 +43,21 @@ If you can no longer work on an issue, comment to say so, and it will be unassig
    npm install
    ```
 
-3. Start the app:
+3. Copy the example settings file:
+
+   ```
+   cp .env.example .env.local
+   ```
+
+   `.env.local` is where your own settings go. Git ignores it, so it never gets committed. You don't need to fill it in yet; the Supabase values will be needed once the database is set up.
+
+4. Start the app:
 
    ```
    npm run dev
    ```
 
-4. Open http://localhost:3000 in your browser. Changes you make in `src/` show up straight away.
+5. Open http://localhost:3000 in your browser. Changes you make in `src/` show up straight away.
 
 ### Before you open a pull request
 
