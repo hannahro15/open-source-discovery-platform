@@ -4,6 +4,8 @@ An open source platform where maintainers list projects that need help, and deve
 
 > **Status:** early development. First-time contributors welcome.
 
+**Live site:** https://open-source-discovery-platform.vercel.app
+
 ## Why this exists
 
 Small open source projects often struggle to get noticed. The big, popular projects take most of the attention, even when a smaller one would welcome help far more. At the same time, people who want to start contributing often don't know where to begin. This platform brings the two together, so small projects find contributors and newcomers find somewhere friendly to start.
