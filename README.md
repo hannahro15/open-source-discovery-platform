@@ -22,7 +22,6 @@ See all [open issues](https://github.com/hannahro15/open-source-discovery-platfo
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Supabase
 - Vitest
 - Playwright
 - GitHub Actions
