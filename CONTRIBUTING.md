@@ -57,6 +57,7 @@ Check that these pass:
 
 ```
 npm run lint
+npm run typecheck
 npm run build
 ```
 
@@ -65,8 +66,6 @@ npm run build
 - **`npm install` fails or the app won't start:** check your Node.js version with `node -v`. It needs to be 20.9 or later.
 - **Port 3000 is already in use:** stop the other app using it, or run `npm run dev -- -p 3001` and open http://localhost:3001 instead.
 
-The database setup and test commands will be added here once they exist (see [#22](https://github.com/hannahro15/open-source-discovery-platform/issues/22), [#25](https://github.com/hannahro15/open-source-discovery-platform/issues/25) and [#26](https://github.com/hannahro15/open-source-discovery-platform/issues/26)).
-
 ## Commit messages
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):
@@ -74,12 +73,11 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 ```
 feat: add project search
 fix: handle repos with no description
-docs: explain local database setup
+docs: explain how to run the checks
 chore: update dependencies
 ```
 
 ## Code review
 
 - A maintainer will review your pull request. Expect questions and suggestions; they're part of the process, not a judgement.
-- CI must pass before merging.
 - Pull requests are merged with squash merge.
