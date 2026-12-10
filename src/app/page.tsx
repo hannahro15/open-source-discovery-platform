@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-6">
-     <h1 className="text-2xl font-bold mb-4 text-center">Welcome to the Open Source Discovery Platform!</h1>
+     <h1 className="text-2xl font-bold mb-4 text-center mt-8">Welcome to the Open Source Discovery Platform!</h1>
      <p className="text-center italic mb-4">Discover and explore open source projects easily.</p>
      <div className="flex justify-center gap-4 mb-4">
      <Link href="/projects" className="btn">Browse Projects</Link>
