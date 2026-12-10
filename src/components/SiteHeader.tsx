@@ -5,9 +5,9 @@ const linkClassName =
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-black/10 px-6 py-4 dark:border-white/15">
+    <header className="border-b border-black/10 px-6 py-4">
       <div className="mx-auto flex max-w-5xl items-center justify-between">
-        <Link className="font-bold text-lg text-foreground" href="/">
+        <Link className="font-bold text-lg" href="/">
           Open Source Discovery Platform
         </Link>
         <nav aria-label="Main" className="flex gap-6">

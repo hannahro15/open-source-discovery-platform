@@ -10,11 +10,11 @@ const links = [
 ];
 
 const linkClassName =
-  "rounded hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+  "rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-black/10 px-6 py-8 text-sm text-zinc-600 dark:border-white/15 dark:text-zinc-400">
+    <footer className="mt-auto border-t border-black/10 px-6 py-8 text-sm text-zinc-600">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
