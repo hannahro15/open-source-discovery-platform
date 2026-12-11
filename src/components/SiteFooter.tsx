@@ -1,11 +1,10 @@
 import Link from "next/link";
-
-const repository = "https://github.com/hannahro15/open-source-discovery-platform";
+import { repoUrl } from "@/lib/site";
 
 const links = [
-  { href: repository, label: "GitHub repository", external: true },
-  { href: `${repository}/blob/main/CONTRIBUTING.md`, label: "Contributing guide", external: true },
-  { href: `${repository}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct", external: true },
+  { href: repoUrl, label: "GitHub repository", external: true },
+  { href: `${repoUrl}/blob/main/CONTRIBUTING.md`, label: "Contributing guide", external: true },
+  { href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct", external: true },
   { href: "/guidelines", label: "What can be listed", external: false },
 ];
 
@@ -37,7 +36,7 @@ export function SiteFooter() {
           Open source under the{" "}
           <a
             className={linkClassName}
-            href={`${repository}/blob/main/LICENSE`}
+            href={`${repoUrl}/blob/main/LICENSE`}
           >
             MIT License
           </a>

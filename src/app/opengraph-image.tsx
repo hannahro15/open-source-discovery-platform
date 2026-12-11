@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { siteDescription, siteName } from "@/lib/site";
 
-export const alt = "Open Source Discovery Platform";
+export const alt = siteName;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,9 +22,9 @@ export default function OpenGraphImage() {
           fontWeight: 700,
         }}
       >
-        <div>Open Source Discovery Platform</div>
+        <div>{siteName}</div>
         <div style={{ fontSize: 28, marginTop: 16, opacity: 0.7 }}>
-          Find open source projects that need help, and beginner-friendly tasks to start with.
+          {siteDescription}
         </div>
       </div>
     ),

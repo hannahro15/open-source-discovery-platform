@@ -1,0 +1,7 @@
+export const siteName = "Open Source Discovery Platform";
+
+export const siteDescription =
+  "Find small open source projects looking for contributors. Anyone can submit a project, and each one is reviewed before it is listed.";
+
+export const repoUrl =
+  "https://github.com/hannahro15/open-source-discovery-platform";

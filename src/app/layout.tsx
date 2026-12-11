@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { siteDescription, siteName } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,10 +18,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://open-source-discovery-platform.example.com"),
   title: {
-    default: "Open Source Discovery Platform",
-    template: "%s | Open Source Discovery Platform",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
-  description: "Find open source projects that need help, and beginner-friendly tasks to start with.",
+  description: siteDescription,
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
