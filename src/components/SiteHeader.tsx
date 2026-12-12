@@ -18,6 +18,9 @@ export function SiteHeader() {
           <Link className={linkClassName} href="/projects">
             Projects
           </Link>
+          <Link className={linkClassName} href="/submit-project">
+            Submit Project
+          </Link>
         </nav>
       </div>
     </header>
