@@ -14,7 +14,7 @@ export default function Home() {
         <Link href="/projects" className="btn">
           Browse projects
         </Link>
-        <Link href="/submit" className="btn">
+        <Link href="/submit-project" className="btn">
           Submit a project
         </Link>
       </div>
