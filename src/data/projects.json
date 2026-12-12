@@ -1,20 +1,16 @@
 [
   {
-    "name": "Open Source Discovery Platform",
-    "repoUrl": "https://github.com/hannahro15/open-source-discovery-platform",
-    "description": "Find small open source projects looking for contributors. Anyone can submit a project, and each one is reviewed before it's listed.",
-    "addedOn": "2026-12-08"
-  },
-  {
+    "id": 1,
     "name": "Musical Match Saga",
     "repoUrl": "https://github.com/hannahro15/Musical-Match-Saga",
     "description": "A musical match-3 game for desktop and mobile browsers. Swap notes and symbols to clear the board, complete level objectives and beat the clock.",
-    "addedOn": "2026-12-08"
+    "addedOn": "2026-12-12"
   },
   {
+    "id": 2,
     "name": "Classical Music Themed Escape Room",
     "repoUrl": "https://github.com/hannahro15/classical-music-themed-escape-room",
     "description": "A free online escape room for classical music fans. Solve music theory puzzles in the escape rooms inspired by classical music.",
-    "addedOn": "2026-12-08"
+    "addedOn": "2026-12-12"
   }
 ]
