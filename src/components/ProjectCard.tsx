@@ -8,7 +8,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const { owner, displayLabel } = getRepoDetails(project.repoUrl);
 
   return (
-    <article className="rounded-lg border border-black/10 p-5 text-left">
+    <article className="rounded-lg border border-black/10 bg-white p-5 text-left">
       <h2 className="text-lg font-semibold">{project.name}</h2>
       {owner ? <p className="mt-1 text-sm text-black/70">By {owner}</p> : null}
       <p className="mt-2 text-sm leading-relaxed text-black/85">{project.description}</p>
