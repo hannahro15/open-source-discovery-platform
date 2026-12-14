@@ -11,11 +11,13 @@ export default function Projects() {
   const projects = getProjects();
 
   return (
-    <div className="mx-auto max-w-5xl px-6 text-center">
-      <h1 className="mt-8 mb-4 text-2xl font-bold">Open Source Projects</h1>
-      <p>Browse and discover open source projects that match your interests and skills.</p>
+    <div className="mx-auto max-w-5xl px-6 py-12 text-center">
+      <h1 className="text-3xl font-bold">Open Source Projects</h1>
+      <p className="mx-auto mt-3 max-w-2xl text-black/75">
+        Browse and discover open source projects that match your interests and skills.
+      </p>
       {projects.length === 0 ? (
-        <div className="mt-8 rounded-lg border border-black/10 p-6">
+        <div className="mx-auto mt-8 max-w-lg rounded-lg border border-black/10 bg-white p-8">
           <p className="text-base font-medium">No projects yet.</p>
           <p className="mt-2 text-sm text-black/75">
             Be the first to share an open source repository.{" "}
@@ -28,9 +30,9 @@ export default function Projects() {
           </p>
         </div>
       ) : (
-        <ul className="mt-6 space-y-4 text-left">
+        <ul className="mt-8 grid grid-cols-1 gap-6 text-left md:grid-cols-2">
           {projects.map((project) => (
-            <li key={project.id}>
+            <li key={project.id} className="h-full">
               <ProjectCard project={project} />
             </li>
           ))}
