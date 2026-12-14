@@ -35,7 +35,7 @@ export function SiteFooter() {
         <p>
           Open source under the{" "}
           <a
-            className={linkClassName}
+            className="link"
             href={`${repoUrl}/blob/main/LICENSE`}
           >
             MIT License
