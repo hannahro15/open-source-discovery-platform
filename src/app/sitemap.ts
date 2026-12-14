@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
+
+const LAST_MODIFIED = new Date("2026-12-14T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://open-source-discovery-platform.example.com";
   return [
-    { url: `${base}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    { url: `${base}/projects`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${base}/guidelines`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteUrl}/`, lastModified: LAST_MODIFIED },
+    { url: `${siteUrl}/projects`, lastModified: LAST_MODIFIED },
+    { url: `${siteUrl}/guidelines`, lastModified: LAST_MODIFIED },
   ];
 }

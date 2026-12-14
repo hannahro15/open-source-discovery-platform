@@ -5,3 +5,5 @@ export const siteDescription =
 
 export const repoUrl =
   "https://github.com/hannahro15/open-source-discovery-platform";
+
+export const siteUrl = "https://open-source-discovery-platform.vercel.app";
