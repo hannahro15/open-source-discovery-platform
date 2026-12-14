@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { repoUrl } from "@/lib/site";
+
+const newIssueUrl = `${repoUrl}/issues/new`;
 
 export const metadata: Metadata = {
   title: "What can be listed",
@@ -38,7 +41,7 @@ export default function Guidelines() {
 
       <h2>How to submit</h2>
       <p>
-        Use the <Link href="/submit-project">Submit a project</Link> page. The
+        Use the <Link className="link" href="/submit-project">Submit a project</Link> page. The
         site owner reviews each submission and adds the ones that meet these
         guidelines. Not every submission is listed, and there&apos;s no reply
         for ones that aren&apos;t.
@@ -47,14 +50,14 @@ export default function Guidelines() {
       <h2>Changes, removal and reporting</h2>
       <p>
         Maintainers can ask for their listing to be changed or removed by{" "}
-        <a href="https://github.com/hannahro15/open-source-discovery-platform/issues/new">
+        <a className="link" href={newIssueUrl}>
           opening a GitHub issue
         </a>
         , saying which project and what should change.
       </p>
       <p>
         Anyone can report a project that breaks these rules by{" "}
-        <a href="https://github.com/hannahro15/open-source-discovery-platform/issues/new">
+        <a className="link" href={newIssueUrl}>
           opening a GitHub issue
         </a>
         , saying which project and which rule it breaks.
@@ -63,7 +66,7 @@ export default function Guidelines() {
       <h2>If a project breaks these rules</h2>
       <p>
         It is removed from the site. The owner can{" "}
-        <a href="https://github.com/hannahro15/open-source-discovery-platform/issues/new">
+        <a className="link" href={newIssueUrl}>
           open a GitHub issue
         </a>{" "}
         to ask what happened and what would need to change before it can be

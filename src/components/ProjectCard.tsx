@@ -17,7 +17,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={project.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all text-sm font-medium text-blue-700 underline hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="link break-all text-sm font-medium"
         >
           {displayLabel}
           <span className="sr-only"> (opens in a new tab)</span>

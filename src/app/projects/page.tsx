@@ -21,7 +21,7 @@ export default function Projects() {
             Be the first to share an open source repository.{" "}
             <Link
               href="/submit-project"
-              className="font-medium text-blue-700 underline hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="link font-medium"
             >
               Submit a project
             </Link>
