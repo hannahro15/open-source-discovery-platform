@@ -17,7 +17,6 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 4. Add or update tests where it makes sense.
 5. Open a pull request, fill in the template, and link the issue (`Closes #123`).
 
-
 ### Page titles
 
 New pages should export a `metadata` object with a descriptive `title`.
@@ -31,7 +30,7 @@ If you can no longer work on an issue, comment to say so, and it will be unassig
 
 ### What you need
 
-- [Node.js](https://nodejs.org/) 20.9 or later (check with `node -v`)
+- [Node.js](https://nodejs.org/) 22 or later (24 recommended) (check with `node -v`)
 - [Git](https://git-scm.com/)
 
 ### Run the app
@@ -69,7 +68,7 @@ npm run build
 
 ### Common problems
 
-- **`npm install` fails or the app won't start:** check your Node.js version with `node -v`. It needs to be 20.9 or later.
+- **`npm install` fails or the app won't start:** check your Node.js version with `node -v`. It needs to be 22 or later.
 - **Port 3000 is already in use:** stop the other app using it, or run `npm run dev -- -p 3001` and open http://localhost:3001 instead.
 
 ## Commit messages
