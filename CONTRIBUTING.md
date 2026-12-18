@@ -12,10 +12,41 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Working on an issue
 
 1. Comment on the issue to say you'd like to work on it, and wait for the maintainer to assign it to you. **Please don't start work or open a pull request until you're assigned.** This stops two people doing the same work. Pull requests for issues that aren't assigned to you may be closed.
-2. Fork the repo and create a branch from `main`, for example `feat/project-search` or `fix/search-empty-state`.
+2. Sync your fork with `main`, then create a new branch from the up-to-date `main`. Start a fresh branch for every issue — don't reuse an old one.
+
+   First sync your fork on GitHub: go to your fork's page, click **Sync fork**, then **Update branch**.
+
+   Then update your local copy and create the new branch:
+
+   ```bash
+   git switch main
+   git pull
+   git switch -c feat/project-search
+   ```
+
+   Replace `feat/project-search` with a name for your issue, e.g. `fix/search-empty-state`.
 3. Make your change. Keep pull requests small and focused on one issue.
 4. Add or update tests where it makes sense.
-5. Open a pull request, fill in the template, and link the issue (`Closes #123`).
+5. Open a pull request and link the issue (`Closes #123`).
+
+### Keeping your branch up to date
+
+While your pull request is open, keep your branch in sync with `main`. If GitHub says your branch is out of date or has conflicts:
+
+1. Sync your fork again on GitHub (**Sync fork → Update branch**).
+2. Merge the latest `main` into your branch and push:
+
+   ```bash
+   git switch main
+   git pull
+   git switch your-branch
+   git merge main
+   git push
+   ```
+
+   Replace `your-branch` with your branch name.
+
+   When GitHub shows it, the **Update branch** button on your pull request does the same thing.
 
 ### Page titles
 
