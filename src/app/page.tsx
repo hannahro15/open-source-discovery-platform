@@ -26,6 +26,20 @@ export default function Home() {
           <li>Your project is listed on the projects page.</li>
         </ol>
       </div>
+      <section className="mx-auto max-w-2xl text-left">
+        <h2>Why this exists</h2>
+        <p className="mb-4">
+          Small open source projects often struggle to get noticed, because
+          the big, popular ones take most of the attention. At the same time,
+          people who want to start contributing often don&apos;t know where to
+          begin. This site brings the two together, so small projects find
+          contributors and newcomers find somewhere friendly to start.
+        </p>
+        <p className="mb-4">Have a small project that needs help?</p>
+        <Link href="/submit-project" className="btn">
+          Submit a project
+        </Link>
+      </section>
     </div>
   );
 }
