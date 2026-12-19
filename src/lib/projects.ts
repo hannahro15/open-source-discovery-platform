@@ -3,6 +3,7 @@ import projectsData from "@/data/projects.json";
 export interface Project {
   id: number;
   name: string;
+  slug: string;
   repoUrl: string;
   description: string;
   addedOn: string;
@@ -16,6 +17,17 @@ export function getProjects(items: readonly Project[] = projectsData): Project[]
     }
     return b.id - a.id;
   });
+}
+
+export function getProjectBySlug(
+  slug: string,
+  items: readonly Project[] = projectsData,
+): Project | undefined {
+  return items.find((project) => project.slug === slug);
+}
+
+export function getProjectPath(project: Pick<Project, "slug">): string {
+  return `/projects/${project.slug}`;
 }
 
 export function getRepoDetails(repoUrl: string): {

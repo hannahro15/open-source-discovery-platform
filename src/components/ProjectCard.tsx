@@ -1,5 +1,6 @@
 
-import { getRepoDetails, type Project } from "@/lib/projects";
+import Link from "next/link";
+import { getProjectPath, getRepoDetails, type Project } from "@/lib/projects";
 
 interface ProjectCardProps {
   project: Project;
@@ -12,7 +13,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className="flex h-full flex-col rounded-lg border border-black/10 bg-white p-6 text-left shadow-sm transition-shadow focus-within:border-black/20 focus-within:shadow-md hover:border-black/20 hover:shadow-md motion-reduce:transition-none">
-      <h2 className="text-lg font-semibold">{project.name}</h2>
+      <h2 className="text-lg font-semibold">
+        <Link href={getProjectPath(project)} className="link">
+          {project.name}
+        </Link>
+      </h2>
       {owner ? <p className="mt-1.5 text-sm text-black/70">By {owner}</p> : null}
       <p className="mt-3 flex-1 text-sm leading-relaxed text-black/85">{project.description}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-xs text-black/65">

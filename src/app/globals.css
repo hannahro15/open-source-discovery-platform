@@ -48,6 +48,10 @@ body {
     @apply mx-auto w-full max-w-5xl px-6 py-12;
   }
 
+  .page-header {
+    @apply text-center;
+  }
+
   .link {
     @apply rounded text-blue-700 underline underline-offset-2 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
   }

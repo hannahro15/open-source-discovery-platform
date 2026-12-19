@@ -5,7 +5,7 @@ export function SubmitProjectForm() {
   return (
     <form className="flex flex-col gap-4">
     <div className="flex flex-col gap-4">
-      <label htmlFor="name" className="text-left font-bold">
+      <label htmlFor="name" className="font-bold">
         Project Name
       </label>
       <input
@@ -15,7 +15,7 @@ export function SubmitProjectForm() {
         placeholder="Project Name"
         className="border p-2"
       />
-      <label htmlFor="repoUrl" className="text-left font-bold">
+      <label htmlFor="repoUrl" className="font-bold">
         Repository URL
       </label>
       <input
@@ -25,7 +25,7 @@ export function SubmitProjectForm() {
         placeholder="Repository URL"
         className="border p-2"
       />
-      <label htmlFor="description" className="text-left font-bold">
+      <label htmlFor="description" className="font-bold">
         Project Description
       </label>
       <textarea
