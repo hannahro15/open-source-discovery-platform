@@ -63,12 +63,14 @@ export default function Guidelines() {
         Use the <Link className="link" href="/submit-project">Submit a project</Link> page. The
         site owner reviews each submission and adds the ones that meet these
         guidelines. Not every submission is listed, and there&apos;s no reply
-        for ones that aren&apos;t.
+        for ones that aren&apos;t. The site owner may shorten or tidy a
+        description before listing it.
       </p>
 
       <h2>Changes, removal and reporting</h2>
       <p>
-        Maintainers can ask for their listing to be changed or removed by{" "}
+        Maintainers can ask for their listing to be changed or removed,
+        including a change to its description, by{" "}
         <a className="link" href={newIssueUrl}>
           opening a GitHub issue
         </a>
@@ -84,7 +86,7 @@ export default function Guidelines() {
 
       <h2>If a project breaks these rules</h2>
       <p>
-        It is removed from the site. The owner can{" "}
+        It is removed from the site. Its maintainer can{" "}
         <a className="link" href={newIssueUrl}>
           open a GitHub issue
         </a>{" "}

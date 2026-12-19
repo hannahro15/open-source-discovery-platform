@@ -12,7 +12,9 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Working on an issue
 
 1. Comment on the issue to say you'd like to work on it, and wait for the maintainer to assign it to you. **Please don't start work or open a pull request until you're assigned.** This stops two people doing the same work. Pull requests for issues that aren't assigned to you may be closed.
-2. Sync your fork with `main`, then create a new branch from the up-to-date `main`. Start a fresh branch for every issue — don't reuse an old one.
+2. First time? Fork and clone the repo by following [Local setup](#local-setup), then come back here.
+
+   Sync your fork with `main`, then create a new branch from the up-to-date `main`. Start a fresh branch for every issue — don't reuse an old one.
 
    First sync your fork on GitHub: go to your fork's page, click **Sync fork**, then **Update branch**.
 
