@@ -3,13 +3,15 @@ import Link from "next/link";
 export default function Home() {
   return (
     <div className="page">
-      <h1 className="text-center">
-        Find small open source projects that need contributors
-      </h1>
-      <p className="mb-8 text-center">
-        Anyone can submit a project. The site owner reviews each one before
-        it&apos;s listed.
-      </p>
+      <div className="page-header">
+        <h1>
+          Find small open source projects that need contributors
+        </h1>
+        <p className="mb-8">
+          Anyone can submit a project. The site owner reviews each one before
+          it&apos;s listed.
+        </p>
+      </div>
       <div className="mb-10 flex justify-center gap-4">
         <Link href="/projects" className="btn">
           Browse projects

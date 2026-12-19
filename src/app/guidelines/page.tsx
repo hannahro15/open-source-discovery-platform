@@ -8,11 +8,13 @@ export const metadata: Metadata = {
 export default function Guidelines() {
   return (
     <div className="page">
-      <h1>What can be listed</h1>
-      <p>
-        Anyone can submit an open source project. These rules keep the site
-        useful for the people looking for a project to help with.
-      </p>
+      <div className="page-header">
+        <h1>What can be listed</h1>
+        <p>
+          Anyone can submit an open source project. These rules keep the site
+          useful for the people looking for a project to help with.
+        </p>
+      </div>
 
       <h2>A project needs</h2>
       <ul>
