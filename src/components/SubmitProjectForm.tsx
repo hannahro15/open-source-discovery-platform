@@ -1,5 +1,7 @@
 "use client";
 
+import { helpTypeLabels, helpTypes } from "@/lib/projects";
+
 export function SubmitProjectForm() {
 
   return (
@@ -32,6 +34,30 @@ export function SubmitProjectForm() {
         id="description"
         name="description"
         placeholder="Project Description"
+        className="border p-2"
+      />
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 font-bold">
+          What kind of help do you need?
+        </legend>
+        {helpTypes.map((helpType) => (
+          <label key={helpType} className="flex items-center gap-2">
+            <input type="checkbox" name="helpTypes" value={helpType} />
+            {helpTypeLabels[helpType]}
+          </label>
+        ))}
+      </fieldset>
+      <label htmlFor="topics" className="font-bold">
+        Topics
+      </label>
+      <p id="topics-help" className="-mt-2 text-sm text-black/70">
+        A few topics, separated by commas, for example: game, music, education.
+      </p>
+      <input
+        id="topics"
+        type="text"
+        name="topics"
+        aria-describedby="topics-help"
         className="border p-2"
       />
       <button type="submit" className="bg-blue-600 text-white p-2 rounded w-50">

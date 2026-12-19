@@ -1,5 +1,17 @@
 import projectsData from "@/data/projects.json";
 
+export const helpTypes = ["code", "docs", "design", "testing"] as const;
+
+export type HelpType = (typeof helpTypes)[number];
+
+// Shared by the submit form and the project cards, so both use the same wording.
+export const helpTypeLabels: Record<HelpType, string> = {
+  code: "Code",
+  docs: "Docs and writing",
+  design: "Design and accessibility",
+  testing: "Testing and review",
+};
+
 export interface Project {
   id: number;
   name: string;
@@ -7,9 +19,15 @@ export interface Project {
   repoUrl: string;
   description: string;
   addedOn: string;
+  helpTypes: HelpType[];
+  topics: string[];
 }
 
-export function getProjects(items: readonly Project[] = projectsData): Project[] {
+// JSON imports type `helpTypes` as plain strings, so narrow them here.
+// The site owner checks each listing's help types when adding it.
+const allProjects = projectsData as Project[];
+
+export function getProjects(items: readonly Project[] = allProjects): Project[] {
   return [...items].sort((a, b) => {
     const byDate = b.addedOn.localeCompare(a.addedOn);
     if (byDate !== 0) {
@@ -21,7 +39,7 @@ export function getProjects(items: readonly Project[] = projectsData): Project[]
 
 export function getProjectBySlug(
   slug: string,
-  items: readonly Project[] = projectsData,
+  items: readonly Project[] = allProjects,
 ): Project | undefined {
   return items.find((project) => project.slug === slug);
 }
