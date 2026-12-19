@@ -55,6 +55,18 @@ While your pull request is open, keep your branch in sync with `main`. If GitHub
 New pages should export a `metadata` object with a descriptive `title`.
 The root layout automatically adds the site name to page titles.
 
+### Icons
+
+Icons come only from [lucide-react](https://lucide.dev/icons/). Import each one by name:
+
+```tsx
+import { ExternalLink } from "lucide-react";
+```
+
+- Decorative icons, next to text that already says the same thing, get `aria-hidden="true"`.
+- Buttons and links that show only an icon need an accessible name, for example `aria-label="Menu"`.
+- Don't add other icon packages or paste in SVGs.
+
 If you get stuck, comment on the issue. Asking questions is welcome.
 
 If you can no longer work on an issue, comment to say so, and it will be unassigned so someone else can pick it up.
