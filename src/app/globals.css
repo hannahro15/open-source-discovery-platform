@@ -4,10 +4,14 @@
   --background: #f4f4f5;
   --foreground: #171717;
   --focus: #0284c7;
+  --chip-background: #f1f5f9;
+  --chip-foreground: #334155;
 }
 
 @theme inline {
   --color-focus: var(--focus);
+  --color-chip-background: var(--chip-background);
+  --color-chip-foreground: var(--chip-foreground);
 }
 
 body {
@@ -54,5 +58,14 @@ body {
 
   .link {
     @apply rounded text-blue-700 underline underline-offset-2 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  }
+
+  /* Plain-text tags on cards, such as language or topics. Not interactive. */
+  .chip {
+    @apply inline-block rounded-full bg-chip-background px-2.5 py-0.5 text-xs font-medium text-chip-foreground;
+  }
+
+  .chip-list {
+    @apply flex flex-wrap gap-1.5;
   }
 }
