@@ -12,7 +12,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const goodFirstIssuesUrl = `${project.repoUrl.replace(/\/$/, "")}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-black/10 bg-white p-6 text-left">
+    <article className="flex h-full flex-col rounded-lg border border-black/10 bg-white p-6 text-left shadow-sm transition-shadow focus-within:border-black/20 focus-within:shadow-md hover:border-black/20 hover:shadow-md motion-reduce:transition-none">
       <h2 className="text-lg font-semibold">
         <Link href={getProjectPath(project)} className="link">
           {project.name}
