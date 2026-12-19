@@ -1,0 +1,39 @@
+name: Change, remove or report a listing
+description: Ask to change or remove a listed project, or report one that breaks the guidelines
+title: "Listing: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [guidelines](https://open-source-discovery-platform.vercel.app/guidelines) first.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Change my listing
+        - Remove my listing
+        - Report a listing that breaks the guidelines
+        - Ask why my project was removed
+    validations:
+      required: true
+  - type: input
+    id: project-name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub repository link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should change, or which rule the project breaks and how.
+    validations:
+      required: true

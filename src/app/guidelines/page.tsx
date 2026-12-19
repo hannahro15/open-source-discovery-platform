@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { repoUrl } from "@/lib/site";
-
-const newIssueUrl = `${repoUrl}/issues/new`;
+import { listingIssueUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "What can be listed",
@@ -71,14 +69,14 @@ export default function Guidelines() {
       <p>
         Maintainers can ask for their listing to be changed or removed,
         including a change to its description, by{" "}
-        <a className="link" href={newIssueUrl}>
+        <a className="link" href={listingIssueUrl}>
           opening a GitHub issue
         </a>
         , saying which project and what should change.
       </p>
       <p>
         Anyone can report a project that breaks these rules by{" "}
-        <a className="link" href={newIssueUrl}>
+        <a className="link" href={listingIssueUrl}>
           opening a GitHub issue
         </a>
         , saying which project and which rule it breaks.
@@ -87,7 +85,7 @@ export default function Guidelines() {
       <h2>If a project breaks these rules</h2>
       <p>
         It is removed from the site. Its maintainer can{" "}
-        <a className="link" href={newIssueUrl}>
+        <a className="link" href={listingIssueUrl}>
           open a GitHub issue
         </a>{" "}
         to ask what happened and what would need to change before it can be
