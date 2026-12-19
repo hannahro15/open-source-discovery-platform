@@ -64,7 +64,7 @@ export default function Guidelines() {
         site owner reviews each submission and adds the ones that meet these
         guidelines. Not every submission is listed, and there&apos;s no reply
         for ones that aren&apos;t. The site owner may shorten or tidy a
-        description before listing it.
+        description before listing it, and may tidy the topics too.
       </p>
 
       <h2>Changes, removal and reporting</h2>
