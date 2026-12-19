@@ -54,6 +54,7 @@ While your pull request is open, keep your branch in sync with `main`. If GitHub
 
 New pages should export a `metadata` object with a descriptive `title`.
 The root layout automatically adds the site name to page titles.
+Wrap each page's `h1` and its intro line in `.page-header`.
 
 ### Icons
 
