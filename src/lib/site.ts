@@ -17,3 +17,9 @@ export const sharedOpenGraph = {
   locale: "en_GB",
   type: "website",
 } as const;
+
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/submit-project", label: "Submit Project" },
+] as const;
