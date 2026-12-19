@@ -9,3 +9,11 @@ export const repoUrl =
 export const listingIssueUrl = `${repoUrl}/issues/new?template=listing.yml`;
 
 export const siteUrl = "https://open-source-discovery-platform.vercel.app";
+
+// A page's `openGraph` replaces the layout's whole object, so pages spread
+// these shared fields into their own `openGraph`.
+export const sharedOpenGraph = {
+  siteName,
+  locale: "en_GB",
+  type: "website",
+} as const;
