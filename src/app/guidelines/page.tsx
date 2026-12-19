@@ -84,7 +84,7 @@ export default function Guidelines() {
 
       <h2>If a project breaks these rules</h2>
       <p>
-        It is removed from the site. The owner can{" "}
+        It is removed from the site. Its maintainer can{" "}
         <a className="link" href={newIssueUrl}>
           open a GitHub issue
         </a>{" "}
