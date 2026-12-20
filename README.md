@@ -4,13 +4,11 @@ An open source platform where maintainers list projects that need help, and deve
 
 ![Screenshot of the home page, showing the heading "Find small open source projects that need contributors", buttons to browse or submit a project, and a short explanation of how the site works](docs/screenshot.png)
 
-> **Status:** early development. First-time contributors welcome.
-
 **Live site:** https://open-source-discovery-platform.vercel.app
 
 ## Why this exists
 
-Small open source projects often struggle to get noticed. The big, popular projects take most of the attention, even when a smaller one would welcome help far more. At the same time, people who want to start contributing often don't know where to begin. This platform brings the two together, so small projects find contributors and newcomers find somewhere friendly to start.
+Smaller open source projects often struggle to get noticed. The big, popular projects take most of the attention, even when a smaller one would welcome help far more. At the same time, people who want to start contributing often don't know where to begin. This platform brings the two together, so smaller projects find contributors and newcomers find somewhere friendly to start.
 
 ## Planned features
 
@@ -49,7 +47,7 @@ Contributions are welcome, and first-time contributors especially so.
 1. Read the [contributing guide](CONTRIBUTING.md).
 2. Pick an issue labelled [`good first issue`](https://github.com/hannahro15/open-source-discovery-platform/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or [`help wanted`](https://github.com/hannahro15/open-source-discovery-platform/issues?q=is%3Aopen+label%3A%22help+wanted%22), or join a discussion on an issue labelled [`needs decision`](https://github.com/hannahro15/open-source-discovery-platform/issues?q=is%3Aopen+label%3A%22needs+decision%22).
 3. Comment on the issue to say you'd like to work on it, and I'll assign it to you.
-4. Wait until you're assigned before you start work or open a pull request.
+4. Wait until you're assigned before you start work or open a pull request. If there's no pull request within 2 weeks, I'll unassign it.
 5. Open a pull request that links to the issue (for example `Closes #12`).
 
 As the maintainer, I'll respond to and assign issues as soon as I can, but response times vary.
