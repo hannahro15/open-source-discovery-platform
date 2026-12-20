@@ -11,7 +11,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Working on an issue
 
-1. Comment on the issue to say you'd like to work on it, and wait for the maintainer to assign it to you. **Please don't start work or open a pull request until you're assigned.** This stops two people doing the same work. Pull requests for issues that aren't assigned to you may be closed.
+1. Comment on the issue to say you'd like to work on it, and wait for the maintainer to assign it to you. **Please don't start work or open a pull request until you're assigned.** This stops two people doing the same work. Pull requests for issues that aren't assigned to you may be closed. If you haven't opened a pull request within 2 weeks of being assigned, the issue will be unassigned so someone else can pick it up. Just comment again if you'd like it back. For a very small fix, like a typo, you can open a pull request without being assigned if nobody else has the issue, but I'd still rather you ask first.
 2. First time? Fork and clone the repo by following [Local setup](#local-setup), then come back here.
 
    Sync your fork with `main`, then create a new branch from the up-to-date `main`. Start a fresh branch for every issue — don't reuse an old one.
