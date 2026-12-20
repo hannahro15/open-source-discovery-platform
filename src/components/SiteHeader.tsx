@@ -11,6 +11,12 @@ const linkClassName = `${focusClassName} hover:underline aria-[current=page]:fon
 export function SiteHeader() {
   return (
     <header className="border-b border-black/10 px-6 py-4">
+      <a
+        href="#main"
+        className={`${focusClassName} sr-only rounded bg-black font-medium text-white focus:not-sr-only focus:absolute focus:px-4 focus:py-2 focus:top-2 focus:left-2 focus:z-50`}
+      >
+        Skip to main content
+      </a>
       <div className="mx-auto flex max-w-5xl items-center justify-between">
         <Link className={`${focusClassName} font-bold text-lg`} href="/">
           {siteName}
