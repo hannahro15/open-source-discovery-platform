@@ -1,10 +1,11 @@
 
 import Link from "next/link";
+import { ProjectTags } from "@/components/ProjectTags";
 import {
+  formatDate,
   getIssuesUrl,
   getProjectPath,
   getRepoDetails,
-  helpTypeLabels,
   type Project,
 } from "@/lib/projects";
 
@@ -14,9 +15,6 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const { owner, displayLabel } = getRepoDetails(project.repoUrl);
-
-  const helpLabelId = `${project.slug}-help-needed`;
-  const topicsLabelId = `${project.slug}-topics`;
 
   const goodFirstIssuesUrl = getIssuesUrl(project);
 
@@ -29,34 +27,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </h2>
       {owner ? <p className="mt-1.5 text-sm text-black/70">By {owner}</p> : null}
       <p className="mt-3 flex-1 text-sm leading-relaxed text-black/85">{project.description}</p>
-      <div className="mt-4 flex flex-col gap-3 text-sm">
-        <div>
-          <p id={helpLabelId} className="mb-1.5 font-medium">
-            Help needed
-          </p>
-          <ul className="chip-list" aria-labelledby={helpLabelId}>
-            {project.helpTypes.map((helpType) => (
-              <li key={helpType} className="chip">
-                {helpTypeLabels[helpType]}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {project.topics.length > 0 ? (
-          <div>
-            <p id={topicsLabelId} className="mb-1.5 font-medium">
-              Topics
-            </p>
-            <ul className="chip-list" aria-labelledby={topicsLabelId}>
-              {project.topics.map((topic) => (
-                <li key={topic} className="chip">
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </div>
+      <ProjectTags project={project} />
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-xs text-black/65">
         <div className="flex flex-wrap items-center gap-3">
           <a
@@ -78,7 +49,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
-        <time dateTime={project.addedOn}>Added {project.addedOn}</time>
+        <time dateTime={project.addedOn}>Added {formatDate(project.addedOn)}</time>
       </div>
     </article>
   );

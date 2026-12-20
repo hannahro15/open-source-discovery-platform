@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  formatDate,
   getIssuesUrl,
   getProjectBySlug,
   getProjectPath,
   getProjects,
   getRepoDetails,
-  helpTypeLabels,
 } from "@/lib/projects";
+import { ProjectTags } from "@/components/ProjectTags";
 import { sharedOpenGraph, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -49,14 +50,7 @@ export default async function ProjectPage({
   }
 
   const { owner } = getRepoDetails(project.repoUrl);
-  const helpLabelId = project.slug + "-help-needed";
-  const topicsLabelId = project.slug + "-topics";
-  const addedDate = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(project.addedOn));
+  const addedDate = formatDate(project.addedOn);
 
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -99,34 +93,7 @@ export default async function ProjectPage({
       <h1>{project.name}</h1>
       {owner ? <p className="text-black/70">By {owner}</p> : null}
       <p className="mt-4 max-w-2xl leading-relaxed">{project.description}</p>
-      <div className="mt-4 flex flex-col gap-3 text-sm">
-        <div>
-          <p id={helpLabelId} className="mb-1.5 font-medium">
-            Help needed
-          </p>
-          <ul className="chip-list" aria-labelledby={helpLabelId}>
-            {project.helpTypes.map((helpType) => (
-              <li key={helpType} className="chip">
-                {helpTypeLabels[helpType]}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {project.topics.length > 0 ? (
-          <div>
-            <p id={topicsLabelId} className="mb-1.5 font-medium">
-              Topics
-            </p>
-            <ul className="chip-list" aria-labelledby={topicsLabelId}>
-              {project.topics.map((topic) => (
-                <li key={topic} className="chip">
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </div>
+      <ProjectTags project={project} />
       <p className="mt-4 text-sm text-black/70">
         <time dateTime={project.addedOn}>Added {addedDate}</time>
       </p>
@@ -135,7 +102,7 @@ export default async function ProjectPage({
           href={project.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link break-all font-medium"
+          className="link font-medium"
         >
           View<span className="sr-only"> {project.name}</span> on GitHub
           <span className="sr-only"> (opens in a new tab)</span>

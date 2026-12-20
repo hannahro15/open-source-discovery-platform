@@ -80,3 +80,12 @@ export function getRepoDetails(repoUrl: string): {
 export function getIssuesUrl(project: Pick<Project, "repoUrl">): string {
   return `${project.repoUrl.replace(/\/$/, "")}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
 }
+
+export function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(isoDate));
+}
