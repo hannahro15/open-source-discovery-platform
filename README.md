@@ -29,7 +29,7 @@ See all [open issues](https://github.com/hannahro15/open-source-discovery-platfo
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org/) 22 or later (24 recommended).
+You need [Node.js](https://nodejs.org/) 22.22.2 or later (24 recommended).
 
 ```
 git clone https://github.com/hannahro15/open-source-discovery-platform.git
