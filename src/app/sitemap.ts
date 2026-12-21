@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/projects` },
     { url: `${siteUrl}/guidelines` },
     { url: `${siteUrl}/submit-project` },
+    { url: `${siteUrl}/privacy` },
     ...getProjects().map((project) => ({
       url: `${siteUrl}${getProjectPath(project)}`,
       lastModified: project.addedOn,

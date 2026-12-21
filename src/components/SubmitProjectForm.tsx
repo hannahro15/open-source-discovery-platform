@@ -38,7 +38,7 @@ export function SubmitProjectForm() {
       />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 font-bold">
-          What kind of help do you need?
+          What kind of help does the project need?
         </legend>
         {helpTypes.map((helpType) => (
           <label key={helpType} className="flex items-center gap-2">

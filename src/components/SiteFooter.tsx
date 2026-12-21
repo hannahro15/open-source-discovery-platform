@@ -6,6 +6,7 @@ const links = [
   { href: `${repoUrl}/blob/main/CONTRIBUTING.md`, label: "Contributing guide", external: true },
   { href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct", external: true },
   { href: "/guidelines", label: "What can be listed", external: false },
+  { href: "/privacy", label: "Privacy policy", external: false },
 ];
 
 const linkClassName =

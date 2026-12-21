@@ -60,8 +60,9 @@ export default function Guidelines() {
 
       <h2>How to submit</h2>
       <p>
-        Use the <Link className="link" href="/submit-project">Submit a project</Link> page. The
-        site owner reviews each submission and adds the ones that meet these
+        Use the <Link className="link" href="/submit-project">Submit a project</Link> page.
+        You don&apos;t have to be the maintainer, but if you&apos;re not,
+        please check with them first if you can. The site owner reviews each submission and adds the ones that meet these
         guidelines. Not every submission is listed, and there&apos;s no reply
         for ones that aren&apos;t. The site owner may shorten or tidy a
         description before listing it, and may tidy the topics too.
