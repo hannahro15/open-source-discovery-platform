@@ -20,7 +20,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className="flex h-full flex-col rounded-lg border border-black/10 bg-white p-6 text-left shadow-sm transition-shadow focus-within:border-black/20 focus-within:shadow-md hover:border-black/20 hover:shadow-md motion-reduce:transition-none">
-      <h2 className="text-lg font-semibold">
+      <h2 className="m-0 text-lg font-semibold">
         <Link href={getProjectPath(project)} className="link">
           {project.name}
         </Link>
