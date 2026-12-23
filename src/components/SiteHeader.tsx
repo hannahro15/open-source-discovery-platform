@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { NavLinks } from "@/components/NavLinks";
 import { navLinks, siteName } from "@/lib/site";
+import { MobileMenu } from "@/components/MobileMenu";
 
 const focusClassName =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -10,7 +11,7 @@ const linkClassName = `${focusClassName} hover:underline aria-[current=page]:fon
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-black/10 px-6 py-4">
+    <header className="border-b border-black/10 px-6 py-4 relative">
       <a
         href="#main"
         className={`${focusClassName} sr-only rounded bg-black font-medium text-white focus:not-sr-only focus:absolute focus:px-4 focus:py-2 focus:top-2 focus:left-2 focus:z-50`}
@@ -21,7 +22,7 @@ export function SiteHeader() {
         <Link className={`${focusClassName} font-bold text-lg`} href="/">
           {siteName}
         </Link>
-        <nav aria-label="Main" className="flex gap-6">
+        <nav aria-label="Main" className="hidden gap-6 md:flex">
           {/* Reading the URL needs Suspense so routes still prerender with
               Cache Components. The fallback shows the same links. */}
           <Suspense
@@ -34,6 +35,7 @@ export function SiteHeader() {
             <NavLinks linkClassName={linkClassName} />
           </Suspense>
         </nav>
+        <MobileMenu linkClassName={linkClassName}/>
       </div>
     </header>
   );
