@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NavLinks } from "@/components/NavLinks";
 import { navLinks, siteName } from "@/lib/site";
 import { MobileMenu } from "@/components/MobileMenu";
+import logo from "@/app/icon.svg";
 
 const focusClassName =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -19,7 +21,11 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <div className="mx-auto flex max-w-5xl items-center justify-between">
-        <Link className={`${focusClassName} font-bold text-lg`} href="/">
+        <Link
+          className={`${focusClassName} flex items-center gap-2.5 font-bold text-lg`}
+          href="/"
+        >
+          <Image src={logo} alt="" width={32} height={32} className="shrink-0" />
           {siteName}
         </Link>
         <nav aria-label="Main" className="hidden gap-6 md:flex">

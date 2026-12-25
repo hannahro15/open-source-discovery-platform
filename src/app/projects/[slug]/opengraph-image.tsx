@@ -6,6 +6,7 @@ import {
   ogImageContentType,
   ogImageSize,
 } from "@/lib/og";
+import { ogFonts, ogLogoSrc } from "@/lib/og-assets";
 
 export const alt = `A project listed on ${siteName}`;
 export const size = ogImageSize;
@@ -26,9 +27,10 @@ export default async function OpenGraphImage({
   return new ImageResponse(
     <OpenGraphImageLayout
       eyebrow={siteName}
+      logoSrc={ogLogoSrc}
       title={project?.name ?? siteName}
       description={project?.description ?? siteDescription}
     />,
-    size,
+    { ...size, fonts: ogFonts },
   );
 }
