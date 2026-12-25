@@ -4,6 +4,7 @@
     "name": "Musical Match Saga",
     "slug": "musical-match-saga",
     "repoUrl": "https://github.com/hannahro15/Musical-Match-Saga",
+    "language": "JavaScript",
     "description": "A musical match-3 game for desktop and mobile browsers. Swap notes and symbols to clear the board, complete level objectives and beat the clock.",
     "addedOn": "2026-12-12",
     "helpTypes": [
@@ -21,6 +22,7 @@
     "name": "Classical Music Themed Escape Room",
     "slug": "classical-music-themed-escape-room",
     "repoUrl": "https://github.com/hannahro15/classical-music-themed-escape-room",
+    "language": "JavaScript",
     "description": "A free online escape room for classical music fans. Solve music theory puzzles in the escape rooms inspired by classical music.",
     "addedOn": "2026-12-12",
     "helpTypes": [
@@ -38,6 +40,7 @@
     "name": "Blackcoin Core (Quantum Quasar)",
     "slug": "blackcoin-core",
     "repoUrl": "https://github.com/Blackcoin-Dev/Blackcoin",
+    "language": "C++",
     "description": "A C++ full node and wallet. Start with an offline Python test for the ML-DSA fixture generator or check its output on Windows. You can do both without a wallet or funds.",
     "addedOn": "2026-12-17",
     "helpTypes": [

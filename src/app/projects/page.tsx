@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProjectCard } from "@/components/ProjectCard";
-import { getProjects } from "@/lib/projects";
+import { Suspense } from "react";
+import { ProjectList } from "@/components/ProjectList";
+import { ProjectsBrowser } from "@/components/ProjectsBrowser";
+import {
+  getProjectLanguages,
+  getProjectTopics,
+  getProjects,
+} from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -9,13 +15,16 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   const projects = getProjects();
+  const languages = getProjectLanguages(projects);
+  const topics = getProjectTopics(projects);
 
   return (
     <div className="page">
       <div className="page-header">
         <h1>Open Source Projects</h1>
         <p className="mx-auto mt-3 max-w-2xl text-black/75">
-          Browse and discover open source projects that match your interests and skills.
+          Browse open source projects and filter by language, topic, and kind of
+          help.
         </p>
       </div>
       {projects.length === 0 ? (
@@ -23,22 +32,19 @@ export default function Projects() {
           <p className="text-base font-medium">No projects yet.</p>
           <p className="mt-2 text-sm text-black/75">
             Be the first to share an open source repository.{" "}
-            <Link
-              href="/submit-project"
-              className="link font-medium"
-            >
+            <Link href="/submit-project" className="link font-medium">
               Submit a project
             </Link>
           </p>
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <li key={project.id} className="h-full">
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <Suspense fallback={<ProjectList projects={projects} />}>
+          <ProjectsBrowser
+            projects={projects}
+            languages={languages}
+            topics={topics}
+          />
+        </Suspense>
       )}
     </div>
   );

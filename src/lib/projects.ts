@@ -1,5 +1,5 @@
 import projectsData from "@/data/projects.json";
-import type { HelpType } from "@/lib/listingRules";
+import { helpTypes, type HelpType } from "@/lib/listingRules";
 
 export type { HelpType } from "@/lib/listingRules";
 
@@ -12,6 +12,7 @@ export interface Project {
   addedOn: string;
   helpTypes: HelpType[];
   topics: string[];
+  language?: string;
 }
 
 // JSON imports type `helpTypes` as plain strings, so narrow them here.
@@ -26,6 +27,51 @@ export function getProjects(items: readonly Project[] = allProjects): Project[] 
     }
     return b.id - a.id;
   });
+}
+
+export type ProjectFilterValues = {
+  language?: string;
+  topic?: string;
+  help?: HelpType;
+  q?: string; // #36 compat
+};
+
+export function normalizeProjectFilters(
+  input: Partial<Record<keyof ProjectFilterValues, string | undefined>>,
+): ProjectFilterValues {
+  const language = input.language?.trim() || undefined;
+  const topic = input.topic?.trim() || undefined;
+  const q = input.q?.trim() || undefined;
+  const help = helpTypes.includes(input.help as HelpType) ? (input.help as HelpType) : undefined;
+  return { language, topic, help, q };
+}
+
+export function filterProjects(
+  items: readonly Project[],
+  filters: ProjectFilterValues,
+): Project[] {
+  const q = filters.q?.toLowerCase();
+  return items.filter((project) => {
+    if (filters.language && project.language !== filters.language) return false;
+    if (filters.topic && !project.topics.includes(filters.topic)) return false;
+    if (filters.help && !project.helpTypes.includes(filters.help)) return false;
+    if (q) {
+      const haystack = [project.name, project.description, project.language ?? "", ...project.topics]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+export function getProjectLanguages(items: readonly Project[] = allProjects): string[] {
+  return [...new Set(items.map((p) => p.language).filter((v): v is string => Boolean(v)))]
+    .sort((a, b) => a.localeCompare(b));
+}
+
+export function getProjectTopics(items: readonly Project[] = allProjects): string[] {
+  return [...new Set(items.flatMap((p) => p.topics))].sort((a, b) => a.localeCompare(b));
 }
 
 export function getProjectBySlug(
