@@ -6,6 +6,9 @@
   --focus: #0284c7;
   --chip-background: #f1f5f9;
   --chip-foreground: #334155;
+  --filter-bar: #e8edf3;
+  --filter-bar-border: #c3ccd8;
+  --filter-control-border: #475569;
 }
 
 @theme inline {
@@ -13,6 +16,9 @@
   --color-focus: var(--focus);
   --color-chip-background: var(--chip-background);
   --color-chip-foreground: var(--chip-foreground);
+  --color-filter-bar: var(--filter-bar);
+  --color-filter-bar-border: var(--filter-bar-border);
+  --color-filter-control-border: var(--filter-control-border);
 }
 
 body {
@@ -60,9 +66,13 @@ body {
     @apply rounded text-blue-700 underline underline-offset-2 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
   }
 
-  /* Plain-text tags on cards, such as language or topics. Not interactive. */
+  /* Plain-text tags on cards, such as language or topics. Not interactive. Topic links use .chip-link for visible hover/focus. */
   .chip {
     @apply inline-block rounded-full bg-chip-background px-2.5 py-0.5 text-xs font-medium text-chip-foreground;
+  }
+
+  .chip-link {
+    @apply hover:bg-slate-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
   }
 
   .chip-list {

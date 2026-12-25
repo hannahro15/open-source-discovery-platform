@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { helpTypeLabels } from "@/lib/listingRules";
 import type { Project } from "@/lib/projects";
 
@@ -30,8 +31,13 @@ export function ProjectTags({ project }: ProjectTagsProps) {
                     </p>
                     <ul className="chip-list" aria-labelledby={topicsLabelId}>
                         {project.topics.map((topic) => (
-                            <li key={topic} className="chip">
-                                {topic}
+                            <li key={topic}>
+                                <Link
+                                    className="chip chip-link"
+                                    href={`/projects?topic=${encodeURIComponent(topic)}`}
+                                >
+                                    {topic}
+                                </Link>
                             </li>
                         ))}
                     </ul>
