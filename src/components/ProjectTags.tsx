@@ -1,4 +1,5 @@
-import { helpTypeLabels, type Project } from "@/lib/projects";
+import { helpTypeLabels } from "@/lib/listingRules";
+import type { Project } from "@/lib/projects";
 
 interface ProjectTagsProps {
     project: Pick<Project, "slug" | "helpTypes" | "topics">;

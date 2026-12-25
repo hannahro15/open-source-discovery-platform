@@ -1,6 +1,6 @@
 "use client";
 
-import { helpTypeLabels, helpTypes } from "@/lib/projects";
+import { helpTypeLabels, helpTypes } from "@/lib/listingRules";
 
 export function SubmitProjectForm() {
 
