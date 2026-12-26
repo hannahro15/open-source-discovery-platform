@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
-import { siteDescription, siteName } from "@/lib/site";
+import { siteName } from "@/lib/site";
 import {
   OpenGraphImageLayout,
   ogImageContentType,
@@ -23,13 +24,16 @@ export default async function OpenGraphImage({
 }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  if (!project) {
+    notFound();
+  }
 
   return new ImageResponse(
     <OpenGraphImageLayout
       eyebrow={siteName}
       logoSrc={ogLogoSrc}
-      title={project?.name ?? siteName}
-      description={project?.description ?? siteDescription}
+      title={project.name}
+      description={project.description}
     />,
     { ...size, fonts: ogFonts },
   );
