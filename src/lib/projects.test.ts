@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   filterProjects,
+  formatDate,
+  getProjectBySlug,
+  getProjectPath,
+  getProjects,
   getProjectLanguages,
   getProjectTopics,
   getRepoDetails,
@@ -42,6 +46,62 @@ const fixtures: Project[] = [
     topics: ["parser"],
   },
 ];
+
+describe("getProjects", () => {
+  const tiedProject: Project = {
+    id: 10,
+    name: "Delta Tool",
+    slug: "delta-tool",
+    repoUrl: "https://github.com/octocat/delta-tool",
+    description: "A command-line tool",
+    addedOn: "2026-01-01",
+    helpTypes: ["code"],
+    topics: ["cli"],
+  };
+
+  it("sorts newest first and higher IDs first when dates match", () => {
+    const items = [...fixtures, tiedProject];
+
+    expect(getProjects(items).map((project) => project.slug)).toEqual([
+      "gamma-lib",
+      "beta-docs",
+      "delta-tool",
+      "alpha-tool",
+    ]);
+  });
+
+  it("does not change the input order", () => {
+    const items = [...fixtures, tiedProject];
+    const originalOrder = [...items];
+
+    const sorted = getProjects(items);
+
+    expect(sorted).not.toBe(items);
+    expect(items).toEqual(originalOrder);
+  });
+});
+
+describe("getProjectBySlug", () => {
+  it("finds the project with the exact slug", () => {
+    expect(getProjectBySlug("beta-docs", fixtures)).toBe(fixtures[1]);
+  });
+
+  it("returns undefined for an unknown slug", () => {
+    expect(getProjectBySlug("unknown-project", fixtures)).toBeUndefined();
+  });
+});
+
+describe("getProjectPath", () => {
+  it("returns the project's path", () => {
+    expect(getProjectPath(fixtures[0])).toBe("/projects/alpha-tool");
+  });
+});
+
+describe("formatDate", () => {
+  it("formats a date as day, full month and year", () => {
+    expect(formatDate("2026-12-01")).toBe("1 December 2026");
+  });
+});
 
 describe("getRepoDetails", () => {
   it("gets the owner and label from a GitHub link", () => {
