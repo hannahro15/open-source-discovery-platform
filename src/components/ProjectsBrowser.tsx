@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ProjectFilters } from "@/components/ProjectFilters";
 import { ProjectList } from "@/components/ProjectList";
@@ -21,19 +21,24 @@ export function ProjectsBrowser({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [searchText, setSearchText] = useState(
-    searchParams.get("q") ?? "",
-  );
+  const urlQuery = searchParams.toString();
+  const [search, setSearch] = useState({
+    text: searchParams.get("q") ?? "",
+    observedQuery: urlQuery,
+    writtenQuery: null as string | null,
+  });
 
-  useEffect(() => {
-    const syncSearch = () => {
-      const params = new URLSearchParams(window.location.search);
-      setSearchText(params.get("q") ?? "");
-    };
-
-    window.addEventListener("popstate", syncSearch);
-    return () => window.removeEventListener("popstate", syncSearch);
-  }, []);
+  // Next updates searchParams in a transition after our local input update.
+  // Keep the draft for our own URL changes (including whitespace), but restore
+  // the URL's search when a link or Back/Forward changes it instead.
+  if (urlQuery !== search.observedQuery) {
+    setSearch({
+      text: urlQuery === search.writtenQuery ? search.text : searchParams.get("q") ?? "",
+      observedQuery: urlQuery,
+      writtenQuery: null,
+    });
+  }
+  const searchText = search.text;
 
   const selected = normalizeProjectFilters({
     ...Object.fromEntries(searchParams.entries()),
@@ -50,10 +55,6 @@ export function ProjectsBrowser({
     };
     const rawQ = patch.q ?? searchText;
 
-    if (patch.q !== undefined) {
-      setSearchText(patch.q);
-    }
-
     const next = new URLSearchParams();
     for (const key of FILTER_KEYS) {
       if (key === "q") {
@@ -65,6 +66,7 @@ export function ProjectsBrowser({
     }
     // "page" intentionally omitted (future #54 compat)
     const query = next.toString();
+    setSearch((previous) => ({ ...previous, text: rawQ, writtenQuery: query }));
     window.history.replaceState(
       null,
       "",
@@ -73,7 +75,7 @@ export function ProjectsBrowser({
   }
 
   function clear() {
-    setSearchText("");
+    setSearch((previous) => ({ ...previous, text: "", writtenQuery: "" }));
     window.history.replaceState(null, "", pathname);
   }
 
