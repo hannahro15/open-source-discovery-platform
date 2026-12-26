@@ -1,8 +1,11 @@
-﻿import { render, screen, waitFor } from "@testing-library/react";
+﻿import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import type { Project } from "@/lib/projects";
+
+let routerSearch = "";
+let deferRouteUpdate = false;
 
 vi.mock("next/navigation", async () => {
   const { useSyncExternalStore } = await import("react");
@@ -11,10 +14,18 @@ vi.mock("next/navigation", async () => {
     useSearchParams: () => new URLSearchParams(
       useSyncExternalStore(
         (listener) => {
-          window.addEventListener("routeupdate", listener);
-          return () => window.removeEventListener("routeupdate", listener);
+          const notify = () => {
+            routerSearch = window.location.search;
+            listener();
+          };
+          window.addEventListener("routeupdate", notify);
+          window.addEventListener("popstate", notify);
+          return () => {
+            window.removeEventListener("routeupdate", notify);
+            window.removeEventListener("popstate", notify);
+          };
         },
-        () => window.location.search,
+        () => routerSearch,
       ),
     ),
   };
@@ -51,11 +62,16 @@ const mockTopics = ["music", "parser", "data"];
 describe("ProjectsBrowser", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", "/projects");
+    routerSearch = window.location.search;
+    deferRouteUpdate = false;
     const replaceState = window.history.replaceState.bind(window.history);
     vi.spyOn(window.history, "replaceState").mockImplementation(
       (state, unused, url) => {
         replaceState(state, unused, url);
-        window.dispatchEvent(new Event("routeupdate"));
+        if (!deferRouteUpdate) {
+          routerSearch = window.location.search;
+          window.dispatchEvent(new Event("routeupdate"));
+        }
       },
     );
   });
@@ -202,6 +218,127 @@ describe("ProjectsBrowser", () => {
 
     expect(input.value).toBe("abcmusic");
     expect(input.selectionStart).toBe(3);
+  });
+
+  it("keeps the cursor while Next's search params are waiting to update", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProjectsBrowser
+        projects={mockProjects}
+        languages={mockLanguages}
+        topics={mockTopics}
+      />,
+    );
+    const input = screen.getByLabelText("Search projects") as HTMLInputElement;
+    deferRouteUpdate = true;
+    await user.type(input, "music");
+    await user.keyboard("{Home}abc");
+
+    expect(input.value).toBe("abcmusic");
+    expect(input.selectionStart).toBe(3);
+    expect(routerSearch).toBe("");
+    expect(window.location.search).toBe("?q=abcmusic");
+
+    act(() => window.dispatchEvent(new Event("routeupdate")));
+    expect(input.value).toBe("abcmusic");
+    expect(input.selectionStart).toBe(3);
+  });
+
+  it("clears the search when a link navigates to the unfiltered projects page", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProjectsBrowser
+        projects={mockProjects}
+        languages={mockLanguages}
+        topics={mockTopics}
+      />,
+    );
+
+    const input = screen.getByLabelText("Search projects");
+    await user.type(input, "music");
+    expect(screen.getByText("1 project found")).toBeInTheDocument();
+
+    act(() => {
+      window.history.pushState(null, "", "/projects");
+      window.dispatchEvent(new Event("routeupdate"));
+    });
+
+    expect(input).toHaveValue("");
+    expect(screen.getByText("2 projects found")).toBeInTheDocument();
+  });
+
+  it("uses the topic chip URL instead of keeping the previous search", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProjectsBrowser
+        projects={mockProjects}
+        languages={mockLanguages}
+        topics={mockTopics}
+      />,
+    );
+
+    const input = screen.getByLabelText("Search projects");
+    await user.type(input, "data");
+    expect(screen.getByText("Data Parser")).toBeInTheDocument();
+
+    act(() => {
+      window.history.pushState(null, "", "/projects?topic=music");
+      window.dispatchEvent(new Event("routeupdate"));
+    });
+
+    expect(input).toHaveValue("");
+    expect(screen.getByLabelText("Topic")).toHaveValue("music");
+    expect(screen.getByText("Music Player")).toBeInTheDocument();
+    expect(screen.queryByText("Data Parser")).not.toBeInTheDocument();
+  });
+
+  it("restores the search and results on Back and Forward", async () => {
+    window.history.replaceState(null, "", "/projects?q=music");
+    render(
+      <ProjectsBrowser
+        projects={mockProjects}
+        languages={mockLanguages}
+        topics={mockTopics}
+      />,
+    );
+    const input = screen.getByLabelText("Search projects");
+    expect(input).toHaveValue("music");
+
+    act(() => {
+      window.history.pushState(null, "", "/projects?q=data");
+      window.dispatchEvent(new Event("routeupdate"));
+    });
+    expect(input).toHaveValue("data");
+    expect(screen.getByText("Data Parser")).toBeInTheDocument();
+
+    act(() => window.history.back());
+    await waitFor(() => {
+      expect(input).toHaveValue("music");
+      expect(screen.getByText("Music Player")).toBeInTheDocument();
+    });
+
+    act(() => window.history.forward());
+    await waitFor(() => {
+      expect(input).toHaveValue("data");
+      expect(screen.getByText("Data Parser")).toBeInTheDocument();
+    });
+  });
+
+  it("keeps whitespace typed in the search box when the URL omits an empty search", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProjectsBrowser
+        projects={mockProjects}
+        languages={mockLanguages}
+        topics={mockTopics}
+      />,
+    );
+    const input = screen.getByLabelText("Search projects");
+    await user.type(input, "music");
+    await user.keyboard("{Control>}a{/Control} ");
+    expect(input).toHaveValue(" ");
+    expect(window.location.search).toBe("");
+    expect(screen.getByText("2 projects found")).toBeInTheDocument();
   });
 
   it("filters by language", async () => {
