@@ -1,0 +1,24 @@
+import { render, screen } from "@testing-library/react";
+import { usePathname } from "next/navigation";
+import { describe, expect, it, vi } from "vitest";
+import { NavLinks } from "@/components/NavLinks";
+
+vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+
+describe("NavLinks", () => {
+  it.each([
+    { pathname: "/projects", current: "page" },
+    { pathname: "/projects/hello-world", current: "true" },
+  ])("marks Projects as $current on $pathname", ({ pathname, current }) => {
+    vi.mocked(usePathname).mockReturnValue(pathname);
+    render(<NavLinks linkClassName="" />);
+
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "aria-current",
+      current,
+    );
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+});
