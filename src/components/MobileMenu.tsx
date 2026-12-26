@@ -35,7 +35,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
   }
 
   return (
-    <div className="md:hidden" onKeyDown={handleKeyDown}>
+    <div className="md:hidden noscript:hidden" onKeyDown={handleKeyDown}>
       <button onClick={toggleMenu} ref={buttonRef} aria-controls="mobile-menu" className="flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
         {isOpen ? <X /> : <Menu />}
       </button>
