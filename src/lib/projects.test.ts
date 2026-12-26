@@ -69,13 +69,20 @@ describe("getRepoDetails", () => {
 });
 
 describe("normalizeProjectFilters", () => {
+  const languages = getProjectLanguages(fixtures);
+  const topics = getProjectTopics(fixtures);
+
   it("trims values and drops invalid help", () => {
-    const normalized = normalizeProjectFilters({
-      q: "  alpha  ",
-      language: " TypeScript ",
-      topic: " cli ",
-      help: "nope",
-    });
+    const normalized = normalizeProjectFilters(
+      {
+        q: "  alpha  ",
+        language: " TypeScript ",
+        topic: " cli ",
+        help: "nope",
+      },
+      languages,
+      topics,
+    );
 
     expect(normalized.q).toBe("alpha");
     expect(normalized.language).toBe("TypeScript");
@@ -86,6 +93,28 @@ describe("normalizeProjectFilters", () => {
   it("keeps a valid help type", () => {
     const normalized = normalizeProjectFilters({ help: "docs" });
     expect(normalized.help).toBe("docs");
+  });
+
+  it("normalizes filter casing to available values", () => {
+    const normalized = normalizeProjectFilters(
+      { language: "TYPESCRIPT", topic: "CLI" },
+      languages,
+      topics,
+    );
+
+    expect(normalized.language).toBe("TypeScript");
+    expect(normalized.topic).toBe("cli");
+  });
+
+  it("ignores unknown language and topic values", () => {
+    const normalized = normalizeProjectFilters(
+      { language: "UnknownLang", topic: "FakeTopic" },
+      languages,
+      topics,
+    );
+
+    expect(normalized.language).toBeUndefined();
+    expect(normalized.topic).toBeUndefined();
   });
 });
 

@@ -1,4 +1,4 @@
-import projectsData from "@/data/projects.json";
+﻿import projectsData from "@/data/projects.json";
 import { helpTypes, type HelpType } from "@/lib/listingRules";
 
 export type { HelpType } from "@/lib/listingRules";
@@ -38,12 +38,20 @@ export type ProjectFilterValues = {
 
 export function normalizeProjectFilters(
   input: Partial<Record<keyof ProjectFilterValues, string | undefined>>,
+  availableLanguages: string[] = getProjectLanguages(),
+  availableTopics: string[] = getProjectTopics(),
 ): ProjectFilterValues {
   const language = input.language?.trim() || undefined;
   const topic = input.topic?.trim() || undefined;
   const q = input.q?.trim() || undefined;
   const help = helpTypes.includes(input.help as HelpType) ? (input.help as HelpType) : undefined;
-  return { language, topic, help, q };
+
+  // Validate language and topic against available values (case-insensitive)
+  // Use find() to return the actual casing from the available list
+  const validLanguage = language ? availableLanguages.find((l) => l.toLowerCase() === language.toLowerCase()) : undefined;
+  const validTopic = topic ? availableTopics.find((t) => t.toLowerCase() === topic.toLowerCase()) : undefined;
+
+  return { language: validLanguage, topic: validTopic, help, q };
 }
 
 export function filterProjects(
@@ -51,9 +59,11 @@ export function filterProjects(
   filters: ProjectFilterValues,
 ): Project[] {
   const q = filters.q?.toLowerCase();
+  const filterLanguage = filters.language?.toLowerCase();
+  const filterTopic = filters.topic?.toLowerCase();
   return items.filter((project) => {
-    if (filters.language && project.language !== filters.language) return false;
-    if (filters.topic && !project.topics.includes(filters.topic)) return false;
+    if (filterLanguage && project.language?.toLowerCase() !== filterLanguage) return false;
+    if (filterTopic && !project.topics.map((t) => t.toLowerCase()).includes(filterTopic)) return false;
     if (filters.help && !project.helpTypes.includes(filters.help)) return false;
     if (q) {
       const haystack = [project.name, project.description, project.language ?? "", ...project.topics]

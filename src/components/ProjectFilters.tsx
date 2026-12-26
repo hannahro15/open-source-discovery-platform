@@ -4,6 +4,7 @@ import { helpTypeLabels, helpTypes } from "@/lib/listingRules";
 import type { ProjectFilterValues } from "@/lib/projects";
 
 export interface ProjectFiltersProps {
+  searchInputRef: React.Ref<HTMLInputElement>;
   languages: readonly string[];
   topics: readonly string[];
   selected: ProjectFilterValues;
@@ -12,9 +13,10 @@ export interface ProjectFiltersProps {
 }
 
 const controlClassName =
-  "w-full rounded border border-[var(--filter-control-border)] bg-white px-3 py-2 text-sm text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+  "w-full rounded border border-[var(--filter-control-border)] bg-white px-3 py-2 text-base md:text-sm text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 
 export function ProjectFilters({
+  searchInputRef,
   languages,
   topics,
   selected,
@@ -22,13 +24,14 @@ export function ProjectFilters({
   onClear,
 }: ProjectFiltersProps) {
   return (
-    <div className="rounded-lg border border-[var(--filter-bar-border)] bg-[var(--filter-bar)] p-4">
+    <div className="rounded-lg border border-[var(--filter-bar-border)] bg-[var(--filter-bar)] p-4 mt-6">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="project-filter-q" className="text-sm font-medium text-black/85">
             Search projects
           </label>
           <input
+            ref={searchInputRef}
             id="project-filter-q"
             name="project-filter-q"
             type="search"
