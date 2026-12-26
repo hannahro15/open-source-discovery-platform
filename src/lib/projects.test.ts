@@ -190,30 +190,30 @@ describe("filterProjects", () => {
   });
 
   it("filters by topic", () => {
-    expect(filterProjects(fixtures, { topic: "docs" }).map((p) => p.slug)).toEqual([
-      "beta-docs",
-    ]);
+    expect(
+      filterProjects(fixtures, { topic: "docs" }).map((p) => p.slug),
+    ).toEqual(["beta-docs"]);
   });
 
   it("filters by help", () => {
-    expect(filterProjects(fixtures, { help: "testing" }).map((p) => p.slug)).toEqual([
-      "gamma-lib",
-    ]);
+    expect(
+      filterProjects(fixtures, { help: "testing" }).map((p) => p.slug),
+    ).toEqual(["gamma-lib"]);
   });
 
   it("filters by q across name, description, topic, and language case-insensitively", () => {
-    expect(filterProjects(fixtures, { q: "alpha" }).map((p) => p.slug)).toEqual([
-      "alpha-tool",
-    ]);
-    expect(filterProjects(fixtures, { q: "parsing" }).map((p) => p.slug)).toEqual([
-      "gamma-lib",
-    ]);
-    expect(filterProjects(fixtures, { q: "TOOLING" }).map((p) => p.slug)).toEqual([
-      "alpha-tool",
-    ]);
-    expect(filterProjects(fixtures, { q: "python" }).map((p) => p.slug)).toEqual([
-      "beta-docs",
-    ]);
+    expect(filterProjects(fixtures, { q: "alpha" }).map((p) => p.slug)).toEqual(
+      ["alpha-tool"],
+    );
+    expect(
+      filterProjects(fixtures, { q: "parsing" }).map((p) => p.slug),
+    ).toEqual(["gamma-lib"]);
+    expect(
+      filterProjects(fixtures, { q: "TOOLING" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+    expect(
+      filterProjects(fixtures, { q: "python" }).map((p) => p.slug),
+    ).toEqual(["beta-docs"]);
   });
 
   it("ignores an empty q", () => {

@@ -52,20 +52,23 @@ export default function Guidelines() {
         because they already get plenty of attention.
       </p>
       <p>
-        The site owner decides case by case, using usually under 500 stars as
-        a rough guide rather than a hard rule. The guide is checked when a
-        project is listed: a listed project that grows past 500 stars stays
-        listed.
+        The site owner decides case by case, using usually under 500 stars as a
+        rough guide rather than a hard rule. The guide is checked when a project
+        is listed: a listed project that grows past 500 stars stays listed.
       </p>
 
       <h2>How to submit</h2>
       <p>
-        Use the <Link className="link" href="/submit-project">Submit a project</Link> page.
-        You don&apos;t have to be the maintainer, but if you&apos;re not,
-        please check with them first if you can. The site owner reviews each submission and adds the ones that meet these
-        guidelines. Not every submission is listed, and there&apos;s no reply
-        for ones that aren&apos;t. The site owner may shorten or tidy a
-        description before listing it, and may tidy the topics too.
+        Use the{" "}
+        <Link className="link" href="/submit-project">
+          Submit a project
+        </Link>{" "}
+        page. You don&apos;t have to be the maintainer, but if you&apos;re not,
+        please check with them first if you can. The site owner reviews each
+        submission and adds the ones that meet these guidelines. Not every
+        submission is listed, and there&apos;s no reply for ones that
+        aren&apos;t. The site owner may shorten or tidy a description before
+        listing it, and may tidy the topics too.
       </p>
 
       <h2>Changes, removal and reporting</h2>

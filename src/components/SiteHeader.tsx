@@ -13,22 +13,31 @@ const linkClassName = `${focusClassName} hover:underline aria-[current=page]:fon
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-black/10 py-4 relative">
+    <header className="relative border-b border-black/10 py-4">
       <a
         href="#main"
-        className={`${focusClassName} sr-only rounded bg-black font-medium text-white focus:not-sr-only focus:absolute focus:px-4 focus:py-2 focus:top-2 focus:left-2 focus:z-50`}
+        className={`${focusClassName} sr-only rounded bg-black font-medium text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2`}
       >
         Skip to main content
       </a>
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-y-3 px-6">
         <Link
-          className={`${focusClassName} flex items-center gap-2.5 font-bold text-lg`}
+          className={`${focusClassName} flex items-center gap-2.5 text-lg font-bold`}
           href="/"
         >
-          <Image src={logo} alt="" width={32} height={32} className="shrink-0" />
+          <Image
+            src={logo}
+            alt=""
+            width={32}
+            height={32}
+            className="shrink-0"
+          />
           {siteName}
         </Link>
-        <nav aria-label="Main" className="hidden gap-6 md:flex noscript:flex noscript:w-full noscript:flex-wrap md:w-auto">
+        <nav
+          aria-label="Main"
+          className="hidden gap-6 md:flex md:w-auto noscript:flex noscript:w-full noscript:flex-wrap"
+        >
           {/* Reading the URL needs Suspense so routes still prerender with
               Cache Components. The fallback shows the same links. */}
           <Suspense
@@ -41,7 +50,7 @@ export function SiteHeader() {
             <NavLinks linkClassName={linkClassName} />
           </Suspense>
         </nav>
-        <MobileMenu linkClassName={linkClassName}/>
+        <MobileMenu linkClassName={linkClassName} />
       </div>
     </header>
   );

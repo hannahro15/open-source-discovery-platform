@@ -4,9 +4,7 @@ export default function Home() {
   return (
     <div className="page">
       <div className="page-header">
-        <h1>
-          Find small open source projects that need contributors
-        </h1>
+        <h1>Find small open source projects that need contributors</h1>
         <p className="mb-8">
           Anyone can submit a project. The site owner reviews each one before
           it&apos;s listed.
@@ -31,11 +29,11 @@ export default function Home() {
       <section className="mx-auto max-w-2xl text-left">
         <h2>Why this exists</h2>
         <p className="mb-4">
-          Small open source projects often struggle to get noticed, because
-          the big, popular ones take most of the attention. At the same time,
-          people who want to start contributing often don&apos;t know where to
-          begin. This site brings the two together, so small projects find
-          contributors and newcomers find somewhere friendly to start.
+          Small open source projects often struggle to get noticed, because the
+          big, popular ones take most of the attention. At the same time, people
+          who want to start contributing often don&apos;t know where to begin.
+          This site brings the two together, so small projects find contributors
+          and newcomers find somewhere friendly to start.
         </p>
         <p className="mb-4">Have a small project that needs help?</p>
         <Link href="/submit-project" className="btn">

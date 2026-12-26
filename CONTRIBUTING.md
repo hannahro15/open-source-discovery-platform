@@ -27,6 +27,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
    ```
 
    Replace `feat/project-search` with a name for your issue, e.g. `fix/search-empty-state`.
+
 3. Make your change. Keep pull requests small and focused on one issue.
 4. Add or update tests where it makes sense, and run `npm test` before you open a pull request.
 5. Open a pull request and link the issue (`Closes #123`).
@@ -55,6 +56,10 @@ While your pull request is open, keep your branch in sync with `main`. If GitHub
 New pages should export a `metadata` object with a descriptive `title`.
 The root layout automatically adds the site name to page titles.
 Wrap each page's `h1` and its intro line in `.page-header`.
+
+### Formatting
+
+Prettier formats the code. Run `npm run format` before you commit, or install the Prettier extension in your editor and turn on "format on save".
 
 ### Icons
 

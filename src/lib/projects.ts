@@ -19,7 +19,9 @@ export interface Project {
 // The site owner checks each listing's help types when adding it.
 const allProjects = projectsData as Project[];
 
-export function getProjects(items: readonly Project[] = allProjects): Project[] {
+export function getProjects(
+  items: readonly Project[] = allProjects,
+): Project[] {
   return [...items].sort((a, b) => {
     const byDate = b.addedOn.localeCompare(a.addedOn);
     if (byDate !== 0) {
@@ -44,12 +46,18 @@ export function normalizeProjectFilters(
   const language = input.language?.trim() || undefined;
   const topic = input.topic?.trim() || undefined;
   const q = input.q?.trim() || undefined;
-  const help = helpTypes.includes(input.help as HelpType) ? (input.help as HelpType) : undefined;
+  const help = helpTypes.includes(input.help as HelpType)
+    ? (input.help as HelpType)
+    : undefined;
 
   // Validate language and topic against available values (case-insensitive)
   // Use find() to return the actual casing from the available list
-  const validLanguage = language ? availableLanguages.find((l) => l.toLowerCase() === language.toLowerCase()) : undefined;
-  const validTopic = topic ? availableTopics.find((t) => t.toLowerCase() === topic.toLowerCase()) : undefined;
+  const validLanguage = language
+    ? availableLanguages.find((l) => l.toLowerCase() === language.toLowerCase())
+    : undefined;
+  const validTopic = topic
+    ? availableTopics.find((t) => t.toLowerCase() === topic.toLowerCase())
+    : undefined;
 
   return { language: validLanguage, topic: validTopic, help, q };
 }
@@ -62,11 +70,21 @@ export function filterProjects(
   const filterLanguage = filters.language?.toLowerCase();
   const filterTopic = filters.topic?.toLowerCase();
   return items.filter((project) => {
-    if (filterLanguage && project.language?.toLowerCase() !== filterLanguage) return false;
-    if (filterTopic && !project.topics.map((t) => t.toLowerCase()).includes(filterTopic)) return false;
+    if (filterLanguage && project.language?.toLowerCase() !== filterLanguage)
+      return false;
+    if (
+      filterTopic &&
+      !project.topics.map((t) => t.toLowerCase()).includes(filterTopic)
+    )
+      return false;
     if (filters.help && !project.helpTypes.includes(filters.help)) return false;
     if (q) {
-      const haystack = [project.name, project.description, project.language ?? "", ...project.topics]
+      const haystack = [
+        project.name,
+        project.description,
+        project.language ?? "",
+        ...project.topics,
+      ]
         .join(" ")
         .toLowerCase();
       if (!haystack.includes(q)) return false;
@@ -75,13 +93,22 @@ export function filterProjects(
   });
 }
 
-export function getProjectLanguages(items: readonly Project[] = allProjects): string[] {
-  return [...new Set(items.map((p) => p.language).filter((v): v is string => Boolean(v)))]
-    .sort((a, b) => a.localeCompare(b));
+export function getProjectLanguages(
+  items: readonly Project[] = allProjects,
+): string[] {
+  return [
+    ...new Set(
+      items.map((p) => p.language).filter((v): v is string => Boolean(v)),
+    ),
+  ].sort((a, b) => a.localeCompare(b));
 }
 
-export function getProjectTopics(items: readonly Project[] = allProjects): string[] {
-  return [...new Set(items.flatMap((p) => p.topics))].sort((a, b) => a.localeCompare(b));
+export function getProjectTopics(
+  items: readonly Project[] = allProjects,
+): string[] {
+  return [...new Set(items.flatMap((p) => p.topics))].sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export function getProjectBySlug(

@@ -42,11 +42,11 @@ export default function Privacy() {
       <ul>
         <li>
           <strong>When you submit a project:</strong> the project name,
-          repository link, description, topics and the kinds of help needed.
-          The repository link includes the GitHub username or organisation that
-          owns the project.
-          The form service, Formspree, may also record technical details such
-          as your IP address, browser type and the time you sent the form.
+          repository link, description, topics and the kinds of help needed. The
+          repository link includes the GitHub username or organisation that owns
+          the project. The form service, Formspree, may also record technical
+          details such as your IP address, browser type and the time you sent
+          the form.
         </li>
         <li>
           <strong>When you visit the site:</strong> the hosting company
@@ -55,14 +55,14 @@ export default function Privacy() {
         </li>
         <li>
           <strong>When you get in touch:</strong> your username or name, and
-          what you write. This is only used to reply and deal with your
-          request. GitHub issues are public and stay on GitHub.
+          what you write. This is only used to reply and deal with your request.
+          GitHub issues are public and stay on GitHub.
         </li>
       </ul>
       <p>
         Anyone can submit a project, so yours may have been sent in by someone
-        else. If you maintain a listed project, you can ask for it to be
-        changed or removed at any time.
+        else. If you maintain a listed project, you can ask for it to be changed
+        or removed at any time.
       </p>
       <p>
         The form doesn&apos;t ask for your name or email address. Please
@@ -81,17 +81,19 @@ export default function Privacy() {
         </li>
       </ul>
       <p>
-        Under UK data protection law, the lawful basis for all of this is legitimate
-        interests: running a useful, safe directory of open source projects.
+        Under UK data protection law, the lawful basis for all of this is
+        legitimate interests: running a useful, safe directory of open source
+        projects.
       </p>
 
       <h2>What is public</h2>
       <p>
         If a project is approved, its name, repository link (including the
-        GitHub username or organisation in it), description, topics, kinds of help needed and the date it was added are visible to
-        everyone on this site. They are also in the site&apos;s public GitHub
-        repository, where earlier versions stay in the history after a listing
-        is changed or removed.
+        GitHub username or organisation in it), description, topics, kinds of
+        help needed and the date it was added are visible to everyone on this
+        site. They are also in the site&apos;s public GitHub repository, where
+        earlier versions stay in the history after a listing is changed or
+        removed.
       </p>
 
       <h2>Who else handles the data</h2>
@@ -114,8 +116,8 @@ export default function Privacy() {
       </ul>
       <p>
         Both may process data in the United States and other countries outside
-        the UK. Their policies explain how they protect it. The site
-        owner never sells your information or uses it for advertising.
+        the UK. Their policies explain how they protect it. The site owner never
+        sells your information or uses it for advertising.
       </p>
       <p>
         Links to GitHub and to listed projects take you to other sites, which
@@ -148,15 +150,15 @@ export default function Privacy() {
 
       <h2>Cookies and site statistics</h2>
       <p>
-        This site doesn&apos;t set any cookies and doesn&apos;t use analytics
-        or tracking, so there is no cookie banner.
+        This site doesn&apos;t set any cookies and doesn&apos;t use analytics or
+        tracking, so there is no cookie banner.
       </p>
       <p>
         The site owner uses Google Search Console to see how the site does in
         Google search, such as which searches it appears in and how many people
         click through. Google provides these figures from its own search
-        results. They don&apos;t identify you, and nothing is added to this
-        site to collect them.
+        results. They don&apos;t identify you, and nothing is added to this site
+        to collect them.
       </p>
 
       <h2>Your rights</h2>

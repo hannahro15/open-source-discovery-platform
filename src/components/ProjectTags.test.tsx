@@ -40,7 +40,9 @@ describe("ProjectTags", () => {
 
     render(<ProjectTags project={project} />);
 
-    expect(screen.queryByRole("link", { name: "Code" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Code" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText("Code")).toBeInTheDocument();
   });
 });

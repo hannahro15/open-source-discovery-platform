@@ -5,11 +5,13 @@
 ## Linked issue
 
 <!-- Listing pull requests don't need one. -->
+
 Closes #
 
 ## Checks
 
 <!-- From "Before you open a pull request" in CONTRIBUTING.md. -->
+
 - [ ] `npm run lint` passes
 - [ ] `npm run typecheck` passes
 - [ ] `npm run build` passes
@@ -21,5 +23,6 @@ Closes #
 ## Listing a project
 
 <!-- Only if this pull request adds your project to the site. Otherwise, delete this part. -->
+
 - [ ] My project meets the [guidelines](https://open-source-discovery-platform.vercel.app/guidelines)
 - [ ] I maintain this project, or a maintainer has agreed to it being listed

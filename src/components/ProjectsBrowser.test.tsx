@@ -11,23 +11,24 @@ vi.mock("next/navigation", async () => {
   const { useSyncExternalStore } = await import("react");
   return {
     usePathname: () => "/projects",
-    useSearchParams: () => new URLSearchParams(
-      useSyncExternalStore(
-        (listener) => {
-          const notify = () => {
-            routerSearch = window.location.search;
-            listener();
-          };
-          window.addEventListener("routeupdate", notify);
-          window.addEventListener("popstate", notify);
-          return () => {
-            window.removeEventListener("routeupdate", notify);
-            window.removeEventListener("popstate", notify);
-          };
-        },
-        () => routerSearch,
+    useSearchParams: () =>
+      new URLSearchParams(
+        useSyncExternalStore(
+          (listener) => {
+            const notify = () => {
+              routerSearch = window.location.search;
+              listener();
+            };
+            window.addEventListener("routeupdate", notify);
+            window.addEventListener("popstate", notify);
+            return () => {
+              window.removeEventListener("routeupdate", notify);
+              window.removeEventListener("popstate", notify);
+            };
+          },
+          () => routerSearch,
+        ),
       ),
-    ),
   };
 });
 
@@ -175,7 +176,9 @@ describe("ProjectsBrowser", () => {
     const searchInput = screen.getByLabelText("Search projects");
     await user.type(searchInput, "nonexistent");
 
-    expect(screen.getByText("No projects match these filters.")).toBeInTheDocument();
+    expect(
+      screen.getByText("No projects match these filters."),
+    ).toBeInTheDocument();
   });
 
   it("clears search and focuses input when 'clear all filters' is clicked", async () => {
@@ -188,12 +191,18 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const searchInput = screen.getByLabelText("Search projects") as HTMLInputElement;
+    const searchInput = screen.getByLabelText(
+      "Search projects",
+    ) as HTMLInputElement;
     await user.type(searchInput, "zzzz");
 
-    expect(screen.getByText("No projects match these filters.")).toBeInTheDocument();
+    expect(
+      screen.getByText("No projects match these filters."),
+    ).toBeInTheDocument();
 
-    const clearButton = screen.getByRole("button", { name: /clear all filters/i });
+    const clearButton = screen.getByRole("button", {
+      name: /clear all filters/i,
+    });
     await user.click(clearButton);
 
     await waitFor(() => {
@@ -351,7 +360,9 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const languageSelect = screen.getByLabelText("Language") as HTMLSelectElement;
+    const languageSelect = screen.getByLabelText(
+      "Language",
+    ) as HTMLSelectElement;
     await user.selectOptions(languageSelect, "JavaScript");
 
     expect(screen.getByText("Music Player")).toBeInTheDocument();
@@ -385,13 +396,17 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const languageSelect = screen.getByLabelText("Language") as HTMLSelectElement;
+    const languageSelect = screen.getByLabelText(
+      "Language",
+    ) as HTMLSelectElement;
     const topicSelect = screen.getByLabelText("Topic") as HTMLSelectElement;
 
     await user.selectOptions(languageSelect, "C++");
     await user.selectOptions(topicSelect, "music");
 
-    expect(screen.getByText("No projects match these filters.")).toBeInTheDocument();
+    expect(
+      screen.getByText("No projects match these filters."),
+    ).toBeInTheDocument();
   });
 
   it("clears filters when 'Clear filters' button is clicked", async () => {
@@ -404,8 +419,12 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    const searchInput = screen.getByLabelText("Search projects") as HTMLInputElement;
-    const languageSelect = screen.getByLabelText("Language") as HTMLSelectElement;
+    const searchInput = screen.getByLabelText(
+      "Search projects",
+    ) as HTMLInputElement;
+    const languageSelect = screen.getByLabelText(
+      "Language",
+    ) as HTMLSelectElement;
 
     await user.type(searchInput, "music");
     await user.selectOptions(languageSelect, "JavaScript");
@@ -459,6 +478,10 @@ describe("ProjectsBrowser", () => {
     const clearButton = screen.getByRole("button", { name: "Clear filters" });
     await user.click(clearButton);
 
-    expect(window.history.replaceState).toHaveBeenLastCalledWith(null, "", "/projects");
+    expect(window.history.replaceState).toHaveBeenLastCalledWith(
+      null,
+      "",
+      "/projects",
+    );
   });
 });
