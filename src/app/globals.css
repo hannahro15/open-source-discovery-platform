@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant noscript (@media (scripting: none));
 
 :root {
   --background: #f8fafc;
