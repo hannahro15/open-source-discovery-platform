@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { ProjectFilters } from "@/components/ProjectFilters";
 import { ProjectList } from "@/components/ProjectList";
 import { filterProjects, normalizeProjectFilters } from "@/lib/projects";
@@ -17,19 +18,42 @@ export function ProjectsBrowser({
   languages: readonly string[];
   topics: readonly string[];
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
-  const selected = normalizeProjectFilters(
-    Object.fromEntries(searchParams.entries()),
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [searchText, setSearchText] = useState(
+    searchParams.get("q") ?? "",
   );
+
+  useEffect(() => {
+    const syncSearch = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSearchText(params.get("q") ?? "");
+    };
+
+    window.addEventListener("popstate", syncSearch);
+    return () => window.removeEventListener("popstate", syncSearch);
+  }, []);
+
+  const selected = normalizeProjectFilters({
+    ...Object.fromEntries(searchParams.entries()),
+    q: searchText,
+  });
   const filtered = filterProjects(projects, selected);
-  const inputSelected = { ...selected, q: searchParams.get("q") ?? "" };
+  const inputSelected = { ...selected, q: searchText };
 
   function update(patch: Partial<ProjectFilterValues>) {
-    const nextValues: ProjectFilterValues = { ...selected, ...patch };
-    const rawQ = patch.q ?? searchParams.get("q") ?? "";
+    const current = new URLSearchParams(window.location.search);
+    const nextValues: ProjectFilterValues = {
+      ...normalizeProjectFilters(Object.fromEntries(current.entries())),
+      ...patch,
+    };
+    const rawQ = patch.q ?? searchText;
+
+    if (patch.q !== undefined) {
+      setSearchText(patch.q);
+    }
+
     const next = new URLSearchParams();
     for (const key of FILTER_KEYS) {
       if (key === "q") {
@@ -41,11 +65,21 @@ export function ProjectsBrowser({
     }
     // "page" intentionally omitted (future #54 compat)
     const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    window.history.replaceState(
+      null,
+      "",
+      query ? `${pathname}?${query}` : pathname,
+    );
   }
 
   function clear() {
-    router.replace(pathname, { scroll: false });
+    setSearchText("");
+    window.history.replaceState(null, "", pathname);
+  }
+
+  function clearAndFocus() {
+    clear();
+    searchInputRef.current?.focus();
   }
 
   return (
@@ -56,6 +90,7 @@ export function ProjectsBrowser({
         selected={inputSelected}
         onChange={update}
         onClear={clear}
+        searchInputRef={searchInputRef}
       />
       <p
         className="mt-4 text-sm text-slate-700"
@@ -74,7 +109,7 @@ export function ProjectsBrowser({
           </p>
           <p className="mt-2 text-sm text-slate-700">
             Try removing a filter or{" "}
-            <button type="button" className="link" onClick={clear}>
+            <button type="button" className="link" onClick={clearAndFocus}>
               clear all filters
             </button>
             .
