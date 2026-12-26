@@ -117,6 +117,10 @@ npm run build
 - **`npm install` fails or the app won't start:** check your Node.js version with `node -v`. It needs to be 22.22.2 or later.
 - **Port 3000 is already in use:** stop the other app using it, or run `npm run dev -- -p 3001` and open http://localhost:3001 instead.
 
+## Voluntary contributions
+
+All contributions are voluntary, and no payment is offered or accepted.
+
 ## Commit messages
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):
