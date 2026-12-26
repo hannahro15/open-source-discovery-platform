@@ -3,8 +3,16 @@ import { repoUrl } from "@/lib/site";
 
 const links = [
   { href: repoUrl, label: "GitHub repository", external: true },
-  { href: `${repoUrl}/blob/main/CONTRIBUTING.md`, label: "Contributing guide", external: true },
-  { href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct", external: true },
+  {
+    href: `${repoUrl}/blob/main/CONTRIBUTING.md`,
+    label: "Contributing guide",
+    external: true,
+  },
+  {
+    href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`,
+    label: "Code of Conduct",
+    external: true,
+  },
   { href: "/guidelines", label: "What can be listed", external: false },
   { href: "/privacy", label: "Privacy policy", external: false },
 ];
@@ -35,10 +43,7 @@ export function SiteFooter() {
         </nav>
         <p>
           Open source under the{" "}
-          <a
-            className="link"
-            href={`${repoUrl}/blob/main/LICENSE`}
-          >
+          <a className="link" href={`${repoUrl}/blob/main/LICENSE`}>
             MIT License
           </a>
         </p>

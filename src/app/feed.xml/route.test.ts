@@ -6,8 +6,15 @@ import { GET } from "./route";
 vi.mock("@/lib/projects", () => ({ getProjects: vi.fn() }));
 
 const mk = (i: number, over: Partial<Project> = {}): Project => ({
-  id: i, name: `P${i}`, slug: `p-${i}`, repoUrl: `https://g.test/${i}`,
-  description: "d", addedOn: "2026-01-01", helpTypes: ["code"], topics: ["t"], ...over,
+  id: i,
+  name: `P${i}`,
+  slug: `p-${i}`,
+  repoUrl: `https://g.test/${i}`,
+  description: "d",
+  addedOn: "2026-01-01",
+  helpTypes: ["code"],
+  topics: ["t"],
+  ...over,
 });
 
 describe("GET /feed.xml", () => {
@@ -25,8 +32,12 @@ describe("GET /feed.xml", () => {
     expect(items).toHaveLength(20);
     expect(items[0].querySelector("title")?.textContent).toBe(`A & <"'`);
     expect(items[0].querySelector("description")?.textContent).toBe(`D & <"'`);
-    expect(items[0].querySelector("link")?.textContent).toBe("https://g.test/0");
-    expect(items[1].querySelector("link")?.textContent).toBe("https://g.test/1");
+    expect(items[0].querySelector("link")?.textContent).toBe(
+      "https://g.test/0",
+    );
+    expect(items[1].querySelector("link")?.textContent).toBe(
+      "https://g.test/1",
+    );
     expect(xml).toContain("&amp;");
     expect(xml).not.toContain(`A & <"'`);
   });

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ProjectTags } from "@/components/ProjectTags";
 import {
@@ -25,8 +24,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.name}
         </Link>
       </h2>
-      {owner ? <p className="mt-1.5 text-sm text-black/70">By {owner}</p> : null}
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-black/85">{project.description}</p>
+      {owner ? (
+        <p className="mt-1.5 text-sm text-black/70">By {owner}</p>
+      ) : null}
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-black/85">
+        {project.description}
+      </p>
       <ProjectTags project={project} />
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-xs text-black/65">
         <div className="flex flex-wrap items-center gap-3">
@@ -34,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link break-all text-sm font-medium"
+            className="link text-sm font-medium break-all"
           >
             {displayLabel}
             <span className="sr-only"> (opens in a new tab)</span>
@@ -49,7 +52,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
-        <time dateTime={project.addedOn}>Added {formatDate(project.addedOn)}</time>
+        <time dateTime={project.addedOn}>
+          Added {formatDate(project.addedOn)}
+        </time>
       </div>
     </article>
   );

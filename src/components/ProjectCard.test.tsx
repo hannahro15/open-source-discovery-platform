@@ -33,7 +33,9 @@ describe("ProjectCard", () => {
   it("omits the topics label and list when there are no topics", () => {
     render(<ProjectCard project={{ ...project, topics: [] }} />);
 
-    expect(screen.queryByRole("list", { name: "Topics" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("list", { name: "Topics" }),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText("Topics")).not.toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Help needed" })).toBeVisible();
   });

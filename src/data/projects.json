@@ -7,15 +7,8 @@
     "language": "JavaScript",
     "description": "A musical match-3 game for desktop and mobile browsers. Swap notes and symbols to clear the board, complete level objectives and beat the clock.",
     "addedOn": "2026-12-12",
-    "helpTypes": [
-      "code",
-      "design",
-      "testing"
-    ],
-    "topics": [
-      "game",
-      "music"
-    ]
+    "helpTypes": ["code", "design", "testing"],
+    "topics": ["game", "music"]
   },
   {
     "id": 2,
@@ -25,15 +18,8 @@
     "language": "JavaScript",
     "description": "A free online escape room for classical music fans. Solve music theory puzzles in the escape rooms inspired by classical music.",
     "addedOn": "2026-12-12",
-    "helpTypes": [
-      "code",
-      "design"
-    ],
-    "topics": [
-      "game",
-      "music",
-      "education"
-    ]
+    "helpTypes": ["code", "design"],
+    "topics": ["game", "music", "education"]
   },
   {
     "id": 3,
@@ -43,13 +29,7 @@
     "language": "C++",
     "description": "A C++ full node and wallet. Start with an offline Python test for the ML-DSA fixture generator or check its output on Windows. You can do both without a wallet or funds.",
     "addedOn": "2026-12-17",
-    "helpTypes": [
-      "code",
-      "testing"
-    ],
-    "topics": [
-      "cryptocurrency",
-      "wallet"
-    ]
+    "helpTypes": ["code", "testing"],
+    "topics": ["cryptocurrency", "wallet"]
   }
 ]

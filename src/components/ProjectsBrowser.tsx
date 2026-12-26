@@ -33,7 +33,10 @@ export function ProjectsBrowser({
   // the URL's search when a link or Back/Forward changes it instead.
   if (urlQuery !== search.observedQuery) {
     setSearch({
-      text: urlQuery === search.writtenQuery ? search.text : searchParams.get("q") ?? "",
+      text:
+        urlQuery === search.writtenQuery
+          ? search.text
+          : (searchParams.get("q") ?? ""),
       observedQuery: urlQuery,
       writtenQuery: null,
     });

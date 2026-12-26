@@ -16,7 +16,13 @@ export function NavLinks({ linkClassName }: NavLinksProps) {
       key={href}
       className={linkClassName}
       href={href}
-      aria-current={pathname === href ? "page" : href !== "/" && pathname.startsWith(href + "/") ? "true" : undefined}
+      aria-current={
+        pathname === href
+          ? "page"
+          : href !== "/" && pathname.startsWith(href + "/")
+            ? "true"
+            : undefined
+      }
     >
       {label}
     </Link>

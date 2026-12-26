@@ -96,7 +96,10 @@ export async function ProjectDetails({
           className="link font-medium"
         >
           Good first issues
-          <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+          <span className="sr-only">
+            {" "}
+            for {project.name} (opens in a new tab)
+          </span>
         </a>
       </div>
     </>

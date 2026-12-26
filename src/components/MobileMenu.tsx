@@ -36,12 +36,27 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
 
   return (
     <div className="md:hidden noscript:hidden" onKeyDown={handleKeyDown}>
-      <button onClick={toggleMenu} ref={buttonRef} aria-controls="mobile-menu" className="flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
+      <button
+        onClick={toggleMenu}
+        ref={buttonRef}
+        aria-controls="mobile-menu"
+        className="flex min-h-11 min-w-11 items-center justify-center"
+        aria-label="Menu"
+        aria-expanded={isOpen}
+      >
         {isOpen ? <X /> : <Menu />}
       </button>
       {isOpen && (
-        <nav id="mobile-menu" aria-label="Main" ref={menuRef} onClick={closeMenu} className="absolute right-6 top-full mt-2 flex flex-col items-start whitespace-nowrap rounded border border-black/10 bg-[var(--background)] px-6 py-2 shadow-md">
-          <NavLinks linkClassName={`${linkClassName} flex min-h-11 items-center`} />
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          ref={menuRef}
+          onClick={closeMenu}
+          className="absolute top-full right-6 mt-2 flex flex-col items-start rounded border border-black/10 bg-[var(--background)] px-6 py-2 whitespace-nowrap shadow-md"
+        >
+          <NavLinks
+            linkClassName={`${linkClassName} flex min-h-11 items-center`}
+          />
         </nav>
       )}
     </div>
