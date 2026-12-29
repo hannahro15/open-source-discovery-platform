@@ -45,11 +45,13 @@ body {
 @layer base {
   h1 {
     @apply mb-4 text-3xl font-bold;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
   h2 {
     @apply mt-8 mb-3 text-xl font-bold;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 }
