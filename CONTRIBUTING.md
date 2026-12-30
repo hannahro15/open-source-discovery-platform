@@ -31,6 +31,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 3. Make your change. Keep pull requests small and focused on one issue.
 4. Add or update tests where it makes sense, and run `npm test` before you open a pull request.
 5. Open a pull request and link the issue (`Closes #123`).
+6. Everyone whose pull request is merged is added to [CONTRIBUTORS.md](CONTRIBUTORS.md) by the maintainer, in batches, so please don't add your own name. If your pull request was merged more than two weeks ago and you're still not on the list, comment on your pull request and I'll add you.
 
 ### Keeping your branch up to date
 
