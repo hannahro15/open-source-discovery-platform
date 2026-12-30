@@ -117,8 +117,8 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">Do I need to be a coder?</h2>
           <p>
-            No. Some projects also need help with things like design,
-            accessibility and testing.
+            No. Some projects also need help with things like documentation,
+            design, accessibility and testing.
           </p>
         </section>
 
