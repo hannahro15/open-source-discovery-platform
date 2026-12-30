@@ -14,9 +14,7 @@ describe("RelativeDate", () => {
   });
 
   function label(date: string, prefix?: string) {
-    const { container } = render(
-      <RelativeDate date={date} prefix={prefix} />,
-    );
+    const { container } = render(<RelativeDate date={date} prefix={prefix} />);
     return container.querySelector("time");
   }
 
