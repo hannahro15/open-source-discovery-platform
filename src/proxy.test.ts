@@ -11,14 +11,14 @@ describe("proxy", () => {
   it("rewrites an unknown project slug to not-found", () => {
     const response = request("/projects/made-up-project-that-does-not-exist");
     expect(response.headers.get("x-middleware-rewrite")).toContain(
-      "/not-found",
+      "/project-not-found",
     );
   });
 
   it("rewrites a malformed project slug to not-found", () => {
-    const response = request("/projects/Not%20A%20Slug!");
+    const response = request("/projects/%E0%A4%A");
     expect(response.headers.get("x-middleware-rewrite")).toContain(
-      "/not-found",
+      "/project-not-found",
     );
   });
 
