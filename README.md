@@ -56,7 +56,7 @@ Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Contributors
 
-Thank you to everyone who has contributed to this project. You can see them all on the [contributors page](https://github.com/hannahro15/open-source-discovery-platform/graphs/contributors).
+Thank you to everyone who has helped build this site, including people who reported bugs, shared ideas or reviewed pull requests. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the full list, or the [GitHub contributors graph](https://github.com/hannahro15/open-source-discovery-platform/graphs/contributors).
 
 ## License
 
