@@ -62,7 +62,7 @@ describe("RelativeDate", () => {
   it("shows the full date before hydration", () => {
     const html = renderToString(<RelativeDate date="2026-06-14" />);
     expect(html).toMatch(/Added.*14 June 2026/);
-    expect(html).toContain('datetime="2026-06-14"');
+    expect(html).toMatch(/datetime="2026-06-14"/i);
     expect(html).toContain('title="14 June 2026"');
   });
 });

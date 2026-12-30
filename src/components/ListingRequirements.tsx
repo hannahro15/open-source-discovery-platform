@@ -4,6 +4,9 @@ export function ListingRequirements() {
     <>
       <h2>Must have</h2>
       <ul>
+        <li>
+          A small, lesser-known project (under 500 stars is a rough guide).
+        </li>
         <li>A public GitHub repository.</li>
         <li>An open source licence.</li>
         <li>
@@ -11,6 +14,7 @@ export function ListingRequirements() {
           file).
         </li>
         <li>Real code, not a placeholder or an empty demo.</li>
+        <li>Not already listed on this site.</li>
         <li>No spam, malware or harmful content.</li>
       </ul>
 
