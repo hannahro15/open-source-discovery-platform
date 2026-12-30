@@ -1,6 +1,6 @@
 // Components that run in the browser import from here, not from projects.ts,
 // which would add the whole project list to the page's JavaScript.
-import { helpTypes, type HelpType } from "@/lib/listingRules";
+import { helpTypeLabels, helpTypes, type HelpType } from "@/lib/listingRules";
 import { siteUrl } from "@/lib/site";
 
 export type { HelpType } from "@/lib/listingRules";
@@ -76,6 +76,7 @@ export function filterProjects(
         ...(project.frameworks ?? []),
         getRepoDetails(project.repoUrl).owner,
         ...project.topics,
+        ...project.helpTypes.map((type) => helpTypeLabels[type]),
       ]
         .join(" ")
         .toLowerCase();

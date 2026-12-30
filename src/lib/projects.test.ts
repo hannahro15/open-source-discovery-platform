@@ -282,6 +282,43 @@ describe("filterProjects", () => {
     ).toEqual(["beta-docs"]);
   });
 
+  const helpSearchFixtures: Project[] = [
+    ...fixtures,
+    {
+      id: 4,
+      name: "Music App",
+      slug: "music-app",
+      repoUrl: "https://github.com/octocat/music-app",
+      description: "A tool for composing songs",
+      addedOn: "2026-04-01",
+      helpTypes: ["design"],
+      topics: ["music"],
+    },
+  ];
+
+  it.each([
+    { q: "design", expected: ["music-app"] },
+    { q: "ACCESSIBILITY", expected: ["music-app"] },
+    { q: "testing", expected: ["gamma-lib"] },
+    { q: "review", expected: ["gamma-lib"] },
+    { q: "writing", expected: ["alpha-tool", "beta-docs"] },
+  ])("searches by the displayed help label $q", ({ q, expected }) => {
+    expect(
+      filterProjects(helpSearchFixtures, { q }).map((p) => p.slug),
+    ).toEqual(expected);
+  });
+
+  it("combines help labels with other search words", () => {
+    expect(
+      filterProjects(helpSearchFixtures, { q: "music design" }).map(
+        (p) => p.slug,
+      ),
+    ).toEqual(["music-app"]);
+    expect(filterProjects(helpSearchFixtures, { q: "music testing" })).toEqual(
+      [],
+    );
+  });
+
   it("ignores an empty q", () => {
     expect(filterProjects(fixtures, { q: "" })).toEqual(fixtures);
   });
