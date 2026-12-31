@@ -16,7 +16,28 @@ const project: Project = {
   topics: ["example"],
 };
 const pushed_at = "2026-12-28T01:30:18Z";
+const repoApi = "https://api.github.com/repos/octocat/hello-world";
+const labelsApi = `${repoApi}/labels?per_page=100`;
 const fetchMock = vi.fn<typeof fetch>();
+
+/** Answers with an error for whatever isn't given. */
+function mockGitHub(
+  answers: Record<string, () => Response>,
+  counts: Record<string, number> = {},
+) {
+  fetchMock.mockImplementation(async (input) => {
+    const url = new URL(String(input));
+    const count = counts[url.searchParams.get("q") ?? ""];
+    if (url.pathname === "/search/issues" && count !== undefined) {
+      return Response.json({ total_count: count });
+    }
+    return answers[url.href]?.() ?? new Response("{}", { status: 404 });
+  });
+}
+
+const withNames = (...names: string[]) => names.map((name) => ({ name }));
+const search = (labels: string) =>
+  `repo:octocat/hello-world is:issue is:open label:${labels}`;
 
 describe("withGitHubDetails", () => {
   beforeEach(() => {
@@ -38,17 +59,62 @@ describe("withGitHubDetails", () => {
     ["Other licence", { spdx_id: "NOASSERTION", name: "Other" }],
     ["No licence", null],
   ])("adds the licence %s and the last update", async (licence, license) => {
-    fetchMock.mockResolvedValue(Response.json({ license, pushed_at }));
+    mockGitHub({
+      [repoApi]: () => Response.json({ license, pushed_at }),
+      [labelsApi]: () => Response.json([]),
+    });
 
-    expect(await withGitHubDetails(project)).toEqual({
+    expect(await withGitHubDetails(project)).toMatchObject({
       ...project,
       licence,
       lastUpdated: pushed_at,
     });
-    expect(fetchMock.mock.calls[0][0]).toBe(
-      "https://api.github.com/repos/octocat/hello-world",
+    expect(vi.mocked(cacheLife).mock.calls).toEqual([["days"], ["days"]]);
+  });
+
+  it("matches the labels on every page and counts their open issues", async () => {
+    const nextPage = `${labelsApi}&page=2`;
+    mockGitHub(
+      {
+        [labelsApi]: () =>
+          Response.json(withNames("bug", "Good First Issue", "help-wanted"), {
+            headers: { link: `<${nextPage}>; rel="next"` },
+          }),
+        [nextPage]: () =>
+          Response.json(withNames("first-timers-only", "wontfix"), {
+            headers: { link: `<${labelsApi}>; rel="prev"` },
+          }),
+      },
+      {
+        [search('"Good First Issue","first-timers-only"')]: 54,
+        [search('"help-wanted"')]: 81,
+      },
     );
-    expect(vi.mocked(cacheLife).mock.calls).toEqual([["days"]]);
+
+    expect(await withGitHubDetails(project)).toEqual({
+      ...project,
+      matchedLabels: {
+        beginner: ["Good First Issue", "first-timers-only"],
+        helpWanted: ["help-wanted"],
+      },
+      issueCounts: { beginner: 54, helpWanted: 81 },
+    });
+  });
+
+  it("counts the listing's own labels, and nothing for a group without labels", async () => {
+    mockGitHub(
+      { [labelsApi]: () => Response.json(withNames("good first issue")) },
+      { [search('"easy"')]: 3 },
+    );
+
+    const listed = { ...project, issueLabels: { beginner: ["easy"] } };
+    expect((await withGitHubDetails(listed)).issueCounts).toEqual({
+      beginner: 3,
+      helpWanted: undefined,
+    });
+    expect(
+      fetchMock.mock.calls.filter(([url]) => String(url).includes("/search/")),
+    ).toHaveLength(1);
   });
 
   it.each([
@@ -63,15 +129,19 @@ describe("withGitHubDetails", () => {
   ])("leaves the project as it is when %s", async (_, answer) => {
     fetchMock.mockImplementation(answer);
 
-    expect(await withGitHubDetails(project)).toEqual(project);
+    const { issueCounts, ...rest } = await withGitHubDetails(project);
+    expect(rest).toEqual(project);
+    expect(issueCounts).toEqual({});
     // Asks again sooner than after a good answer.
-    expect(vi.mocked(cacheLife).mock.calls).toEqual([["hours"]]);
+    expect(new Set(vi.mocked(cacheLife).mock.calls.flat())).toEqual(
+      new Set(["hours"]),
+    );
   });
 
   it("sends the token only when there is one", async () => {
-    fetchMock.mockImplementation(async () =>
-      Response.json({ license: null, pushed_at }),
-    );
+    mockGitHub({
+      [repoApi]: () => Response.json({ license: null, pushed_at }),
+    });
     const sent = () =>
       new Headers(fetchMock.mock.lastCall?.[1]?.headers).get("authorization");
 

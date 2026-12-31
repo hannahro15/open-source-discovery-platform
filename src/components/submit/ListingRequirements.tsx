@@ -22,8 +22,9 @@ export function ListingRequirements() {
       <ul>
         <li>A Code of Conduct.</li>
         <li>
-          An open issue labelled <code>good first issue</code> or{" "}
-          <code>help wanted</code>.
+          An open issue with a label that invites contributors, such as{" "}
+          <code>good first issue</code>, <code>help wanted</code> or{" "}
+          <code>contributions welcome</code>.
         </li>
         <li>
           Recent activity: a commit, or a reply to an issue, in the last 3

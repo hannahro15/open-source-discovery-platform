@@ -84,32 +84,19 @@ describe("ProjectCard", () => {
     expect(screen.getByText(project.description)).toBeVisible();
   });
 
-  it("shows short link labels instead of the repository URL", () => {
+  it("shows the project's links instead of the repository URL", () => {
     render(<ProjectCard project={project} />);
 
-    expect(screen.getByText("View on GitHub")).toBeVisible();
-    expect(screen.getByText("Good first issues")).toBeVisible();
+    expect(
+      screen
+        .getAllByRole("link", { name: /opens in a new tab/ })
+        .map((link) => link.textContent),
+    ).toEqual([
+      "Good first issues in Hello World (opens in a new tab)",
+      "Help wanted in Hello World (opens in a new tab)",
+      "View Hello World on GitHub (opens in a new tab)",
+    ]);
     expect(screen.queryByText(/github\.com\//)).not.toBeInTheDocument();
-  });
-
-  it.each([
-    ["View Hello World on GitHub", project.repoUrl],
-    [
-      "Good first issues for Hello World",
-      `${project.repoUrl}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`,
-    ],
-  ])("identifies the project and new tab for %s", (name, href) => {
-    render(<ProjectCard project={project} />);
-
-    const link = screen.getByRole("link", {
-      name: `${name} (opens in a new tab)`,
-    });
-    expect(link).toHaveAttribute("href", href);
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    const icon = link.querySelector("svg.lucide-external-link");
-    expect(icon).toBeVisible();
-    expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 
   it("links the project name to its detail page", () => {

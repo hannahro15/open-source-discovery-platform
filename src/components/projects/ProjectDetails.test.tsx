@@ -21,6 +21,7 @@ describe("ProjectDetails", () => {
       ...project,
       licence: "MIT",
       lastUpdated: "2026-12-28T01:30:18Z",
+      issueCounts: { beginner: 54 },
     });
     const box = await renderBox();
 
@@ -29,6 +30,9 @@ describe("ProjectDetails", () => {
       box.getByText("Last updated").nextSibling?.firstChild,
     ).toHaveAttribute("title", "28 December 2026");
     expect(box.getByText("Added")).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: /^54 good first issues in / }),
+    ).toBeVisible();
   });
 
   it("keeps the page and the added date without GitHub", async () => {

@@ -1,12 +1,11 @@
 import { JsonLd } from "@/components/JsonLd";
-import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RelativeDate } from "@/components/RelativeDate";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { ProjectTags } from "@/components/projects/ProjectTags";
 import { withGitHubDetails } from "@/lib/github";
 import {
-  getIssuesUrl,
   getProjectBySlug,
   getProjectPath,
   getProjectStructuredData,
@@ -25,7 +24,6 @@ export async function ProjectDetails({
   const project = await withGitHubDetails(listed);
 
   const { owner } = getRepoDetails(project.repoUrl);
-  const helpWantedUrl = `${project.repoUrl}/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22`;
 
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -87,43 +85,8 @@ export async function ProjectDetails({
             {project.description}
           </p>
           <ProjectTags project={project} />
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href={getIssuesUrl(project)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded border border-teal-700 bg-white px-4 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              Good first issues
-              <span className="sr-only">
-                {" "}
-                for {project.name} (opens in a new tab)
-              </span>
-              <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-            </a>
-            <a
-              href={helpWantedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link inline-flex items-center gap-1 font-medium"
-            >
-              Help wanted
-              <span className="sr-only">
-                {" "}
-                for {project.name} (opens in a new tab)
-              </span>
-              <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-            </a>
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link inline-flex items-center gap-1 font-medium"
-            >
-              View<span className="sr-only"> {project.name}</span> on GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-              <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-            </a>
+          <div className="mt-6">
+            <ProjectLinks project={project} />
           </div>
         </div>
 

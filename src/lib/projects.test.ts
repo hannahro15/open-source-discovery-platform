@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   filterProjects,
   formatDate,
+  getIssueLabels,
+  getIssueLinks,
   getProjectBySlug,
   getProjectPath,
   getProjects,
@@ -161,6 +163,69 @@ describe("getProjectStructuredData", () => {
       keywords: ["parser"],
     });
     expect(data).not.toHaveProperty("programmingLanguage");
+  });
+});
+
+describe("getIssueLabels", () => {
+  const matchedLabels = { beginner: ["first-timers-only"], helpWanted: [] };
+
+  it("takes the listing's labels, then the matched ones, then the defaults", () => {
+    expect(
+      getIssueLabels({
+        issueLabels: { helpWanted: ["bounty"] },
+        matchedLabels,
+      }),
+    ).toEqual({ beginner: ["first-timers-only"], helpWanted: ["bounty"] });
+    expect(getIssueLabels({ matchedLabels })).toEqual(matchedLabels);
+    expect(getIssueLabels({})).toEqual({
+      beginner: ["good first issue"],
+      helpWanted: ["help wanted"],
+    });
+  });
+});
+
+describe("getIssueLinks", () => {
+  const { repoUrl } = fixtures[0];
+  const matchedLabels = {
+    beginner: ["good first issue", "first-timers-only"],
+    helpWanted: ["contributions welcome"],
+  };
+  const getTexts = (project: Parameters<typeof getIssueLinks>[0]) =>
+    getIssueLinks(project).map(({ text }) => text);
+
+  it("searches all labels of a group and shows its count", () => {
+    expect(
+      getIssueLinks({
+        repoUrl,
+        matchedLabels,
+        issueCounts: { beginner: 54, helpWanted: 81 },
+      }),
+    ).toEqual([
+      {
+        group: "beginner",
+        text: "54 good first issues",
+        url: `${repoUrl}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22%2C%22first-timers-only%22`,
+      },
+      {
+        group: "helpWanted",
+        text: "81 help wanted",
+        url: `${repoUrl}/issues?q=is%3Aissue+is%3Aopen+label%3A%22contributions+welcome%22`,
+      },
+    ]);
+  });
+
+  it("leaves out a group without labels or open issues", () => {
+    const issueCounts = { beginner: 1, helpWanted: 0 };
+    expect(getTexts({ repoUrl, matchedLabels, issueCounts })).toEqual([
+      "1 good first issue",
+    ]);
+    expect(
+      getTexts({ repoUrl, matchedLabels: { beginner: [], helpWanted: [] } }),
+    ).toEqual([]);
+  });
+
+  it("leaves out the number when GitHub didn't give it", () => {
+    expect(getTexts({ repoUrl })).toEqual(["Good first issues", "Help wanted"]);
   });
 });
 

@@ -55,6 +55,24 @@ function checkTextList(
   return value as string[];
 }
 
+function checkIssueLabels(label: string, value: unknown, errors: string[]) {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    Array.isArray(value) ||
+    Object.keys(value).length === 0 ||
+    Object.keys(value).some((key) => key !== "beginner" && key !== "helpWanted")
+  ) {
+    errors.push(
+      `${label}: issueLabels must have a beginner list, a helpWanted list or both`,
+    );
+    return;
+  }
+  for (const [group, labels] of Object.entries(value)) {
+    checkTextList(label, `issueLabels.${group}`, labels, errors);
+  }
+}
+
 function validateProjects(entries: unknown): string[] {
   const errors: string[] = [];
   if (!Array.isArray(entries)) {
@@ -210,7 +228,7 @@ function validateProjects(entries: unknown): string[] {
       checkTextList(label, "frameworks", entry.frameworks, errors);
     }
     if ("issueLabels" in entry) {
-      checkTextList(label, "issueLabels", entry.issueLabels, errors);
+      checkIssueLabels(label, entry.issueLabels, errors);
     }
   });
 
@@ -236,5 +254,22 @@ describe("projects.json", () => {
     expect(errors.some((error) => error.includes("addedOn"))).toBe(true);
     expect(errors.some((error) => error.includes("already used"))).toBe(true);
     expect(errors.some((error) => error.includes("name must be"))).toBe(true);
+  });
+
+  it("accepts issueLabels with a list for either group or both", () => {
+    const [first] = projectsData as Entry[];
+    const check = (issueLabels: unknown) =>
+      validateProjects([{ ...first, issueLabels }]);
+
+    expect(check({ beginner: ["easy"], helpWanted: ["bounty"] })).toEqual([]);
+    expect(check({ helpWanted: ["bounty"] })).toEqual([]);
+    for (const wrong of [["easy"], {}, { easy: ["easy"] }]) {
+      expect(check(wrong)).toEqual([
+        `"${first.name}": issueLabels must have a beginner list, a helpWanted list or both`,
+      ]);
+    }
+    expect(check({ beginner: [] })).toEqual([
+      `"${first.name}": issueLabels.beginner must not be empty`,
+    ]);
   });
 });

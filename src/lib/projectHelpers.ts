@@ -5,6 +5,12 @@ import { siteUrl } from "@/lib/site";
 
 export type { HelpType } from "@/lib/listingRules";
 
+export const issueGroups = ["beginner", "helpWanted"] as const;
+
+export type IssueGroup = (typeof issueGroups)[number];
+
+type IssueLabels = Record<IssueGroup, readonly string[]>;
+
 export interface Project {
   id: number;
   name: string;
@@ -16,8 +22,14 @@ export interface Project {
   topics: string[];
   language?: string;
   frameworks?: string[];
+  /** Labels to use for a group in place of the matched ones. */
+  issueLabels?: Partial<IssueLabels>;
   licence?: string;
   lastUpdated?: string;
+  /** The repository's own labels that belong to each group. */
+  matchedLabels?: IssueLabels;
+  /** How many open issues have any label of the group. */
+  issueCounts?: Partial<Record<IssueGroup, number>>;
 }
 
 export type ProjectFilterValues = {
@@ -113,8 +125,54 @@ export function getRepoDetails(repoUrl: string): { owner: string } {
   }
 }
 
-export function getIssuesUrl(project: Pick<Project, "repoUrl">): string {
-  return `${project.repoUrl.replace(/\/$/, "")}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
+/** The default names are only for when GitHub didn't give the labels. */
+export function getIssueLabels(
+  project: Pick<Project, "issueLabels" | "matchedLabels">,
+): IssueLabels {
+  const { issueLabels, matchedLabels } = project;
+  return {
+    beginner: issueLabels?.beginner ??
+      matchedLabels?.beginner ?? ["good first issue"],
+    helpWanted: issueLabels?.helpWanted ??
+      matchedLabels?.helpWanted ?? ["help wanted"],
+  };
+}
+
+/** The search behind a link and its count: open issues with any of the labels. */
+export function getIssueSearch(labels: readonly string[]): string {
+  return `is:issue is:open label:${labels.map((label) => `"${label}"`).join(",")}`;
+}
+
+function getIssueLinkText(group: IssueGroup, count?: number): string {
+  if (group === "helpWanted") {
+    return count === undefined ? "Help wanted" : `${count} help wanted`;
+  }
+  if (count === undefined) {
+    return "Good first issues";
+  }
+  return `${count} good first ${count === 1 ? "issue" : "issues"}`;
+}
+
+/** A link for each group, unless it has no labels or no open issues. */
+export function getIssueLinks(
+  project: Pick<
+    Project,
+    "repoUrl" | "issueLabels" | "matchedLabels" | "issueCounts"
+  >,
+): { group: IssueGroup; text: string; url: string }[] {
+  const labels = getIssueLabels(project);
+  return issueGroups.flatMap((group) => {
+    const count = project.issueCounts?.[group];
+    if (labels[group].length === 0 || count === 0) {
+      return [];
+    }
+    const search = new URLSearchParams({ q: getIssueSearch(labels[group]) });
+    return {
+      group,
+      text: getIssueLinkText(group, count),
+      url: `${project.repoUrl}/issues?${search}`,
+    };
+  });
 }
 
 export function formatDate(isoDate: string): string {
