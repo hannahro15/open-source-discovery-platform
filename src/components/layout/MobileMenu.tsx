@@ -43,7 +43,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
         onClick={toggleMenu}
         ref={buttonRef}
         aria-controls="mobile-menu"
-        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center"
+        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center"
         aria-label="Menu"
         aria-expanded={isOpen}
       >
