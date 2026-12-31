@@ -177,11 +177,12 @@ export default function FaqPage() {
         id="support"
         className="mx-auto mt-8 max-w-2xl rounded-lg border border-black/10 bg-white p-6"
       >
-        <h2 className="mt-0">Support the project</h2>
+        <h2 className="mt-0">Support hannahro15&apos;s open source work</h2>
         <p className="mb-3">
           Open Source Discovery Platform is free, with no ads or tracking, and
-          run by one person in their spare time. If it&apos;s helped you find a
-          project or contributors, you can sponsor it on GitHub.
+          run by one person in their spare time. If it&apos;s helped you, you can
+          sponsor hannahro15 on GitHub. Sponsorship is shared across all of
+          hannahro15&apos;s open source projects, not just this one.
         </p>
         <p className="mb-4">
           Sponsoring doesn&apos;t affect which projects are listed.
