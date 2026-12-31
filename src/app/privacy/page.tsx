@@ -33,8 +33,8 @@ export default function Privacy() {
 
       <p>
         You can browse this site without an account. It collects very little:
-        what you send through the Submit Project form or when you get in touch,
-        and basic technical data needed to run the site.
+        what you send through the Submit a project form or when you get in
+        touch, and basic technical data needed to run the site.
       </p>
 
       <h2>Who runs this site</h2>

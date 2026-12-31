@@ -22,10 +22,6 @@ import {
 
 const appDir = path.join(process.cwd(), "src", "app");
 
-// The submit page has no title yet. Leave it out of the title check until
-// #178 is merged, then remove it from this set.
-const pagesWithoutTitleCheck = new Set(["/submit-project"]);
-
 interface PageModule {
   metadata?: Metadata;
   generateMetadata?: (props: {
@@ -169,15 +165,12 @@ describe("page metadata", () => {
     expect(pages.some((page) => page.isProjectPage)).toBe(true);
   });
 
-  it.each(pages.filter((page) => !pagesWithoutTitleCheck.has(page.path)))(
-    "$path has a title",
-    (page) => {
-      expect(
-        titleText(page.metadata.title)?.trim(),
-        `${page.path} (${page.file}) is missing a title`,
-      ).toBeTruthy();
-    },
-  );
+  it.each(pages)("$path has a title", (page) => {
+    expect(
+      titleText(page.metadata.title)?.trim(),
+      `${page.path} (${page.file}) is missing a title`,
+    ).toBeTruthy();
+  });
 
   it.each(pages)(
     "$path has its own description, canonical URL and link preview",

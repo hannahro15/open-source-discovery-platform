@@ -8,11 +8,13 @@ const description =
   "Submit a small open source project to find contributors. See what the form asks for, how projects are reviewed and what happens after you submit.";
 
 export const metadata: Metadata = {
+  title: "Submit a project",
   description,
   alternates: { canonical: "/submit-project", ...feedAlternates },
   openGraph: {
     ...sharedOpenGraph,
     url: "/submit-project",
+    title: "Submit a project",
     description,
   },
 };
@@ -21,7 +23,7 @@ export default function SubmitProject() {
   return (
     <div className="page">
       <div className="page-header">
-        <h1>Submit Project</h1>
+        <h1>Submit a project</h1>
         <div className="mx-auto max-w-3xl space-y-3">
           <p>
             Submissions aren&apos;t open yet. You can look at the form now to
