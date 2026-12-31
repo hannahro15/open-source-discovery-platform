@@ -125,7 +125,7 @@ import { ExternalLink } from "lucide-react";
 
 ### GitHub details
 
-The site reads each project's licence, last update and open issues from GitHub. That works without any setup, but GitHub allows only 60 requests an hour without a token. If the details go missing, copy `.env.example` to `.env.local` and add a token.
+The site reads each project's licence, last update, open issues and contributing guide from GitHub. That works without any setup, but GitHub allows only 60 requests an hour without a token. If the details go missing, copy `.env.example` to `.env.local` and add a token.
 
 ### Before you open a pull request
 

@@ -1,10 +1,11 @@
+import { BeforeYouStart } from "@/components/projects/BeforeYouStart";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RelativeDate } from "@/components/RelativeDate";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { ProjectTags } from "@/components/projects/ProjectTags";
-import { withGitHubDetails } from "@/lib/github";
+import { getProjectGuides, withGitHubDetails } from "@/lib/github";
 import {
   getProjectBySlug,
   getProjectPath,
@@ -21,7 +22,10 @@ export async function ProjectDetails({
   if (!listed) {
     notFound();
   }
-  const project = await withGitHubDetails(listed);
+  const [project, guides] = await Promise.all([
+    withGitHubDetails(listed),
+    getProjectGuides(listed.repoUrl),
+  ]);
 
   const { owner } = getRepoDetails(project.repoUrl);
 
@@ -88,6 +92,7 @@ export async function ProjectDetails({
           <div className="mt-6">
             <ProjectLinks project={project} />
           </div>
+          <BeforeYouStart project={project} guides={guides} />
         </div>
 
         <aside

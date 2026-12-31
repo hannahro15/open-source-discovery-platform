@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { withGitHubDetails } from "@/lib/github";
+import { getProjectGuides, withGitHubDetails } from "@/lib/github";
 import type { Project } from "@/lib/projectHelpers";
 
 vi.mock("next/cache", () => ({ cacheLife: vi.fn() }));
@@ -39,7 +39,7 @@ const withNames = (...names: string[]) => names.map((name) => ({ name }));
 const search = (labels: string) =>
   `repo:octocat/hello-world is:issue is:open label:${labels}`;
 
-describe("withGitHubDetails", () => {
+describe("GitHub details", () => {
   beforeEach(() => {
     vi.stubGlobal("fetch", fetchMock);
     vi.stubEnv("GITHUB_TOKEN", "");
@@ -151,5 +151,35 @@ describe("withGitHubDetails", () => {
     vi.stubEnv("GITHUB_TOKEN", "a-token");
     await withGitHubDetails(project);
     expect(sent()).toBe("Bearer a-token");
+  });
+
+  it("links to the contributor files a project has", async () => {
+    const contributing = `${project.repoUrl}/blob/main/.github/CONTRIBUTING.md`;
+    const codeOfConduct = `${project.repoUrl}/blob/main/CODE_OF_CONDUCT.md`;
+    const profile = (code_of_conduct_file: unknown) => ({
+      [`${repoApi}/community/profile`]: () =>
+        Response.json({
+          files: {
+            contributing: { html_url: contributing },
+            code_of_conduct_file,
+          },
+        }),
+    });
+
+    mockGitHub(profile({ html_url: codeOfConduct }));
+    expect(await getProjectGuides(project.repoUrl)).toEqual({
+      contributing,
+      codeOfConduct,
+    });
+
+    mockGitHub(profile(null));
+    expect(await getProjectGuides(project.repoUrl)).toEqual({ contributing });
+  });
+
+  it("doesn't know the contributor files when GitHub doesn't answer", async () => {
+    mockGitHub({});
+
+    expect(await getProjectGuides(project.repoUrl)).toBeUndefined();
+    expect(vi.mocked(cacheLife).mock.calls).toEqual([["hours"]]);
   });
 });

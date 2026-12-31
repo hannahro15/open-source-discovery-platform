@@ -9,6 +9,9 @@ import {
 
 type GitHubDetails = Pick<Project, "licence" | "lastUpdated">;
 
+/** Links to the files a contributor should read first. One the project doesn't have is left out. */
+export type ProjectGuides = { contributing?: string; codeOfConduct?: string };
+
 // Labels that invite contributors, written as normalizeLabel leaves them.
 const knownLabels: Record<IssueGroup, readonly string[]> = {
   beginner: ["goodfirstissue", "firsttimersonly", "beginnerfriendly"],
@@ -59,6 +62,30 @@ async function getGitHubDetails(repoUrl: string): Promise<GitHubDetails> {
     // Leave them out for an hour rather than a day.
     cacheLife("hours");
     return {};
+  }
+}
+
+/** Undefined when GitHub doesn't answer. */
+export async function getProjectGuides(
+  repoUrl: string,
+): Promise<ProjectGuides | undefined> {
+  "use cache";
+
+  try {
+    const response = await fetchFromGitHub(
+      `https://api.github.com/repos/${getRepoName(repoUrl)}/community/profile`,
+    );
+    const { files } = await response.json();
+    const guides = {
+      contributing: files.contributing?.html_url,
+      codeOfConduct: files.code_of_conduct_file?.html_url,
+    };
+    cacheLife("days");
+    return guides;
+  } catch (error) {
+    console.warn(`No community profile for ${repoUrl}:`, error);
+    cacheLife("hours");
+    return undefined;
   }
 }
 
