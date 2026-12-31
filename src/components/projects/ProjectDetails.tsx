@@ -97,13 +97,13 @@ export async function ProjectDetails({
           <h2 className="mt-0 mb-3 text-base font-semibold">At a glance</h2>
           <dl className="divide-y divide-black/10 text-sm">
             {project.licence ? (
-              <div className="flex items-center justify-between gap-4 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
                 <dt className="text-black/70">Licence</dt>
                 <dd className="font-medium text-black">{project.licence}</dd>
               </div>
             ) : null}
             {project.lastUpdated ? (
-              <div className="flex items-center justify-between gap-4 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
                 <dt className="text-black/70">Last updated</dt>
                 <dd className="font-medium text-black">
                   <RelativeDate date={project.lastUpdated} prefix="" />
@@ -111,7 +111,7 @@ export async function ProjectDetails({
               </div>
             ) : null}
             {project.addedOn ? (
-              <div className="flex items-center justify-between gap-4 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
                 <dt className="text-black/70">Added</dt>
                 <dd className="font-medium text-black">
                   <RelativeDate date={project.addedOn} prefix="" />

@@ -42,7 +42,7 @@ export default function SubmitProject() {
           </p>
         </div>
       </div>
-      <div className="grid gap-8 md:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] md:gap-12">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] md:gap-12">
         <div className="md:order-last [&_h2:first-child]:mt-0 [&_li]:mt-1 [&_ul]:list-disc [&_ul]:pl-6">
           <ListingRequirements />
         </div>

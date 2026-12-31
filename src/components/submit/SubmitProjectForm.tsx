@@ -241,7 +241,7 @@ export function SubmitProjectForm() {
           type="submit"
           disabled
           aria-describedby="submission-status"
-          className="w-50 cursor-not-allowed rounded bg-gray-200 p-2 text-gray-700"
+          className="w-full max-w-50 cursor-not-allowed rounded bg-gray-200 p-2 text-gray-700"
         >
           Submit
         </button>
