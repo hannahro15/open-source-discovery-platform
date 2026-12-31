@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="page">
+    <div className="page max-md:px-[24px]">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -38,7 +38,9 @@ export default function Home() {
         }}
       />
       <div className="page-header">
-        <h1>Find small open source projects that need contributors</h1>
+        <h1 className="max-md:text-xl">
+          Find small open source projects that need contributors
+        </h1>
         <p>
           Anyone can submit a project. Each one is reviewed before it&apos;s
           listed.
