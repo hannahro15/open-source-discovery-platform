@@ -23,14 +23,10 @@ export default function Error({
         <p>This page couldn&apos;t be loaded. Please try again.</p>
       </div>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-        <button
-          type="button"
-          className="btn whitespace-nowrap"
-          onClick={() => retry()}
-        >
+        <button type="button" className="btn" onClick={() => retry()}>
           Try again
         </button>
-        <Link href="/" className="btn-outline whitespace-nowrap">
+        <Link href="/" className="btn-outline">
           Go to the home page
         </Link>
       </div>

@@ -13,10 +13,10 @@ export default function NotFound() {
         <p>The page you were looking for doesn&apos;t exist or has moved.</p>
       </div>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-        <Link href="/projects" className="btn whitespace-nowrap">
+        <Link href="/projects" className="btn">
           Browse projects
         </Link>
-        <Link href="/" className="btn-outline whitespace-nowrap">
+        <Link href="/" className="btn-outline">
           Go to the home page
         </Link>
       </div>

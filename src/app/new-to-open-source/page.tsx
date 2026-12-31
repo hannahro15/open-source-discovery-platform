@@ -93,7 +93,7 @@ export default function NewToOpenSourcePage() {
                 >
                   {index + 1}
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-semibold">{step.title}</h3>
                   <p className="mt-1 text-zinc-700">{step.detail}</p>
                 </div>

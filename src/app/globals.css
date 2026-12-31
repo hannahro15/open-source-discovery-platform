@@ -25,6 +25,15 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-wrap: break-word;
+}
+
+/* Let long labels shrink inside flex rows and narrow cards. */
+.btn,
+.btn-outline,
+.chip,
+.link {
+  overflow-wrap: anywhere;
 }
 
 .btn {

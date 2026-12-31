@@ -44,11 +44,11 @@ export default function Home() {
           listed.
         </p>
       </div>
-      <div className="mb-10 flex justify-center gap-4">
-        <Link href="/projects" className="btn">
+      <div className="mb-10 flex flex-wrap justify-center gap-4">
+        <Link href="/projects" className="btn max-w-max grow basis-28">
           Browse projects
         </Link>
-        <Link href="/submit-project" className="btn">
+        <Link href="/submit-project" className="btn max-w-max grow basis-28">
           Submit a project
         </Link>
       </div>
