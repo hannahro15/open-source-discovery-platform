@@ -20,6 +20,8 @@ const focusClassName =
 
 const controlClassName = `w-full rounded border border-filter-control-border bg-white p-2 ${focusClassName}`;
 
+const checkboxClassName = `size-5 shrink-0 ${focusClassName}`;
+
 const helpClassName = "text-sm text-black/70";
 
 function getErrors(data: FormData): FieldErrors {
@@ -176,12 +178,15 @@ export function SubmitProjectForm() {
           Tick at least one.
         </p>
         {helpTypes.map((helpType) => (
-          <label key={helpType} className="flex items-center gap-2">
+          <label
+            key={helpType}
+            className="flex min-h-11 items-center gap-3 md:min-h-0"
+          >
             <input
               type="checkbox"
               name="helpTypes"
               value={helpType}
-              className={focusClassName}
+              className={checkboxClassName}
               {...describe("helpTypes")}
             />
             {helpTypeLabels[helpType]}
@@ -209,17 +214,20 @@ export function SubmitProjectForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-baseline gap-2">
+        <div className="flex min-h-11 items-center gap-3 md:min-h-0">
           <input
             id="guidelines"
             type="checkbox"
             name="guidelines"
             value="yes"
             required
-            className={focusClassName}
+            className={checkboxClassName}
             {...describe("guidelines")}
           />
-          <label htmlFor="guidelines">
+          <label
+            htmlFor="guidelines"
+            className="flex-1 py-2.5 leading-snug md:py-0"
+          >
             My project meets the{" "}
             <Link href="/guidelines" className="link">
               listing rules
@@ -247,6 +255,11 @@ export function SubmitProjectForm() {
         </button>
         <p id="submission-status" className="text-sm">
           Submissions open soon.
+        </p>
+        <p className="text-sm">
+          Each submission will be reviewed before it&apos;s listed, which
+          usually takes about a week. If your project hasn&apos;t appeared by
+          then, it probably wasn&apos;t accepted this time.
         </p>
       </div>
     </form>

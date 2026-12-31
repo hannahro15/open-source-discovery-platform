@@ -35,11 +35,6 @@ export default function SubmitProject() {
             before you submit. You don&apos;t have to be the maintainer, but if
             you&apos;re not, please check with them first if you can.
           </p>
-          <p>
-            Each submission will be reviewed before it&apos;s listed, which
-            usually takes about a week. If your project hasn&apos;t appeared by
-            then, it probably wasn&apos;t accepted this time.
-          </p>
         </div>
       </div>
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] md:gap-12">
