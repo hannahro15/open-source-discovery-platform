@@ -1,7 +1,7 @@
 ﻿import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { ProjectsBrowser } from "@/components/ProjectsBrowser";
+import { ProjectsBrowser } from "@/components/projects/ProjectsBrowser";
 import type { Project } from "@/lib/projectHelpers";
 
 let routerSearch = "";

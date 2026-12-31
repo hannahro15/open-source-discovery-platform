@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import { describe, expect, it, vi } from "vitest";
-import { NavLinks } from "@/components/NavLinks";
+import { NavLinks } from "@/components/layout/NavLinks";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
 

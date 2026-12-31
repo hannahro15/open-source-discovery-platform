@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ProjectDetails } from "@/components/ProjectDetails";
+import { ProjectDetails } from "@/components/projects/ProjectDetails";
 import { withGitHubDetails } from "@/lib/github";
 import { getProjects } from "@/lib/projects";
 

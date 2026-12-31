@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
-import { NavLinks } from "@/components/NavLinks";
+import { NavLinks } from "@/components/layout/NavLinks";
 
 interface MobileMenuProps {
   linkClassName: string;

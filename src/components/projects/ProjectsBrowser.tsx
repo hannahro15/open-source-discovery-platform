@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ProjectFilters } from "@/components/ProjectFilters";
-import { ProjectList } from "@/components/ProjectList";
+import { ProjectFilters } from "@/components/projects/ProjectFilters";
+import { ProjectList } from "@/components/projects/ProjectList";
 import { filterProjects, normalizeProjectFilters } from "@/lib/projectHelpers";
 import type { Project, ProjectFilterValues } from "@/lib/projectHelpers";
 

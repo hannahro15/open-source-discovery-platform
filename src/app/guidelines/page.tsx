@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ListingRequirements } from "@/components/ListingRequirements";
+import { ListingRequirements } from "@/components/submit/ListingRequirements";
 import { feedAlternates, listingIssueUrl, sharedOpenGraph } from "@/lib/site";
 
 const description =

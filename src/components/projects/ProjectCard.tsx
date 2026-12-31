@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { RelativeDate } from "@/components/RelativeDate";
-import { ProjectTags } from "@/components/ProjectTags";
+import { ProjectTags } from "@/components/projects/ProjectTags";
 import {
   getIssuesUrl,
   getProjectPath,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ListingRequirements } from "@/components/ListingRequirements";
-import { SubmitProjectForm } from "@/components/SubmitProjectForm";
+import { ListingRequirements } from "@/components/submit/ListingRequirements";
+import { SubmitProjectForm } from "@/components/submit/SubmitProjectForm";
 import { feedAlternates, sharedOpenGraph } from "@/lib/site";
 
 const description =

@@ -1,6 +1,6 @@
 ﻿import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ProjectTags } from "@/components/ProjectTags";
+import { ProjectTags } from "@/components/projects/ProjectTags";
 import type { Project } from "@/lib/projectHelpers";
 
 describe("ProjectTags", () => {

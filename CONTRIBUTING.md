@@ -56,6 +56,19 @@ If you get stuck, comment on the issue. Asking questions is welcome.
 
 If you can no longer work on an issue, comment to say so, and it will be unassigned so someone else can pick it up.
 
+## Where things live
+
+- `src/app/`: routes, pages and layouts.
+- `src/components/`: shared UI components, with site-specific components grouped below.
+  - `layout/`: site header, footer and navigation.
+  - `projects/`: project browsing, filtering, cards and details.
+  - `submit/`: project submission form and listing requirements.
+  - Keep reusable components such as `JsonLd` and `RelativeDate` in `src/components/` itself.
+- `src/lib/`: shared utilities and application logic.
+- `src/data/`: project data and other static data.
+
+Keep component tests next to their components. Put new components in the folder for the part of the site they belong to.
+
 ## Code conventions
 
 ### Page titles

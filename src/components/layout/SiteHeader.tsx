@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { NavLinks } from "@/components/NavLinks";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { navLinks, siteName } from "@/lib/site";
-import { MobileMenu } from "@/components/MobileMenu";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import logo from "@/app/icon.svg";
 
 const focusClassName =

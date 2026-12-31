@@ -2,9 +2,9 @@ import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ProjectFilters } from "@/components/ProjectFilters";
-import { ProjectList } from "@/components/ProjectList";
-import { ProjectsBrowser } from "@/components/ProjectsBrowser";
+import { ProjectFilters } from "@/components/projects/ProjectFilters";
+import { ProjectList } from "@/components/projects/ProjectList";
+import { ProjectsBrowser } from "@/components/projects/ProjectsBrowser";
 import { withGitHubDetails } from "@/lib/github";
 import {
   getProjectLanguages,

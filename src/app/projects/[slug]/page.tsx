@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProjectDetails } from "@/components/ProjectDetails";
+import { ProjectDetails } from "@/components/projects/ProjectDetails";
 import { ogImageSize } from "@/lib/og";
 import {
   getProjectBySlug,
