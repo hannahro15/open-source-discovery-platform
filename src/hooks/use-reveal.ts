@@ -32,6 +32,12 @@ export function useReveal() {
         if (entry.isIntersecting) {
           setState("playing");
           observer.disconnect();
+        } else if (entry.boundingClientRect.top < window.innerHeight) {
+          // The section's top is already inside the viewport on load, so it
+          // is (or is about to be) visible. Keep it shown instead of hiding
+          // a heading the visitor can already see; only sections genuinely
+          // below the fold wait for a scroll.
+          observer.disconnect();
         } else {
           setState("waiting");
         }
