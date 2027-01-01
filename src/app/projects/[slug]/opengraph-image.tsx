@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
+import { helpTypeLabels } from "@/lib/listingRules";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { siteName } from "@/lib/site";
 import {
@@ -35,6 +36,7 @@ export default async function OpenGraphImage({
       logoSrc={ogLogoSrc}
       title={project.name}
       description={project.description}
+      tags={project.helpTypes.map((h) => helpTypeLabels[h])}
     />,
     { ...size, fonts: ogFonts },
   );

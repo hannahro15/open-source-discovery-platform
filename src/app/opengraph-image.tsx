@@ -1,5 +1,5 @@
 ﻿import { ImageResponse } from "next/og";
-import { siteDescription, siteName } from "@/lib/site";
+import { siteName } from "@/lib/site";
 import {
   OpenGraphImageLayout,
   ogImageContentType,
@@ -14,8 +14,10 @@ export const contentType = ogImageContentType;
 export default function OpenGraphImage() {
   return new ImageResponse(
     <OpenGraphImageLayout
-      title={siteName}
-      description={siteDescription}
+      eyebrow={siteName}
+      title="Find small open source projects that need contributors"
+      highlight="contributors"
+      description="Pick one you like and start with a good first issue."
       logoSrc={ogLogoSrc}
     />,
     { ...size, fonts: ogFonts },

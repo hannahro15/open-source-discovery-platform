@@ -14,11 +14,15 @@ export function OpenGraphImageLayout({
   description,
   eyebrow,
   logoSrc,
+  tags,
+  highlight,
 }: {
   title: string;
   description: string;
   eyebrow?: string;
   logoSrc: string;
+  tags?: string[];
+  highlight?: string;
 }) {
   return (
     <div
@@ -31,7 +35,8 @@ export function OpenGraphImageLayout({
         background: "#1e293b",
         color: "#ffffff",
         fontFamily: "Geist",
-        padding: "72px 80px",
+        padding: "72px 80px 88px",
+        position: "relative",
       }}
     >
       <div
@@ -46,8 +51,8 @@ export function OpenGraphImageLayout({
         <img
           src={logoSrc}
           alt=""
-          width={120}
-          height={120}
+          width={100}
+          height={100}
           style={{ marginLeft: -22 }}
         />
         {eyebrow ? (
@@ -67,7 +72,7 @@ export function OpenGraphImageLayout({
       <div
         style={{
           display: "flex",
-          fontSize: 72,
+          fontSize: 64,
           fontWeight: 700,
           lineHeight: 1.1,
           letterSpacing: -1,
@@ -76,7 +81,15 @@ export function OpenGraphImageLayout({
           overflow: "hidden",
         }}
       >
-        {clampOgText(title, 60)}
+        {highlight && title.includes(highlight) ? (
+          <>
+            {title.slice(0, title.indexOf(highlight))}
+            <span style={{ color: "#2dd4bf" }}>{highlight}</span>
+            {title.slice(title.indexOf(highlight) + highlight.length)}
+          </>
+        ) : (
+          clampOgText(title, 60)
+        )}
       </div>
       <div
         style={{
@@ -102,6 +115,38 @@ export function OpenGraphImageLayout({
       >
         {clampOgText(description, 180)}
       </div>
+      {tags && tags.length > 0 ? (
+        <div
+          style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}
+        >
+          {tags.map((tag) => (
+            <div
+              key={tag}
+              style={{
+                display: "flex",
+                border: "2px solid #2dd4bf",
+                color: "#99f6e4",
+                borderRadius: 999,
+                padding: "8px 18px",
+                fontSize: 24,
+                fontWeight: 600,
+              }}
+            >
+              {tag}
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 16,
+          background: "#2dd4bf",
+        }}
+      />
     </div>
   );
 }
