@@ -18,10 +18,6 @@ export const goodFirstIssuesUrl =
 
 export const listingIssueUrl = `${repoUrl}/issues/new?template=listing.yml`;
 
-export const contributingGuideUrl = `${repoUrl}/blob/main/CONTRIBUTING.md`;
-export const goodFirstIssuesUrl = `${repoUrl}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
-export const maintainerUrl = "https://github.com/hannahro15";
-
 export const siteUrl = "https://open-source-discovery-platform.vercel.app";
 
 // For pages with their own `opengraph-image` file, which Next.js ignores when
