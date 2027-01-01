@@ -23,7 +23,12 @@ describe("ProjectTags", () => {
     expect(musicLink.className).toContain("chip-link");
 
     const gameDevLink = screen.getByRole("link", { name: "game dev" });
-    expect(gameDevLink).toHaveAttribute("href", "/projects?topic=game%20dev");
+    const topicUrl = new URL(
+      gameDevLink.getAttribute("href")!,
+      "https://example.test",
+    );
+    expect(topicUrl.pathname).toBe("/projects");
+    expect(topicUrl.searchParams.get("topic")).toBe("game dev");
   });
 
   it("renders help type chips as text, not links", () => {

@@ -54,4 +54,17 @@ describe("ProjectLinks", () => {
 
     expect(screen.getByRole("link")).toHaveTextContent("View Hello World");
   });
+
+  it("allows issue links to wrap inside a narrow project card", () => {
+    const { container } = render(
+      <ProjectLinks
+        project={{ ...project, issueCounts: { beginner: 234, helpWanted: 81 } }}
+      />,
+    );
+
+    expect(container.firstElementChild).toHaveClass("flex-wrap");
+    for (const link of screen.getAllByRole("link")) {
+      expect(link).toHaveClass("max-w-full", "whitespace-normal");
+    }
+  });
 });

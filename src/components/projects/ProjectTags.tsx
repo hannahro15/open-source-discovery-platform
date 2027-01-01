@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { route } from "@/routes.generated";
 import { helpTypeLabels } from "@/lib/listingRules";
 import type { Project } from "@/lib/projectHelpers";
 import { getLanguageColour } from "@/lib/languageColours";
@@ -11,20 +12,17 @@ interface ProjectTagsProps {
 }
 
 export function ProjectTags({ project }: ProjectTagsProps) {
-  const helpLabelId = `${project.slug}-help-needed`;
-  const topicsLabelId = `${project.slug}-topics`;
-  const builtWithLabelId = `${project.slug}-built-with`;
   const frameworks = project.frameworks ?? [];
 
   return (
     <div className="mt-4 flex flex-col gap-3 text-sm">
       <div>
-        <p id={helpLabelId} className="mb-1.5 font-medium">
-          Help needed
-        </p>
-        <ul className="chip-list" aria-labelledby={helpLabelId}>
+        <ul className="chip-list" aria-label="Help needed">
           {project.helpTypes.map((helpType) => (
-            <li key={helpType} className="chip">
+            <li
+              key={helpType}
+              className="chip rounded-md border border-help-chip-border bg-card text-help-chip-foreground"
+            >
               {helpTypeLabels[helpType]}
             </li>
           ))}
@@ -32,12 +30,9 @@ export function ProjectTags({ project }: ProjectTagsProps) {
       </div>
       {project.language || frameworks.length > 0 ? (
         <div>
-          <p id={builtWithLabelId} className="mb-1.5 font-medium">
-            Built with
-          </p>
-          <ul className="chip-list" aria-labelledby={builtWithLabelId}>
+          <ul className="chip-list" aria-label="Built with">
             {project.language ? (
-              <li className="chip">
+              <li className="chip rounded-md border border-border bg-card">
                 <span
                   aria-hidden="true"
                   className="mr-1.5 inline-block size-2 rounded-full align-middle"
@@ -49,7 +44,10 @@ export function ProjectTags({ project }: ProjectTagsProps) {
               </li>
             ) : null}
             {frameworks.map((framework) => (
-              <li key={framework} className="chip">
+              <li
+                key={framework}
+                className="chip rounded-md border border-border bg-card"
+              >
                 {framework}
               </li>
             ))}
@@ -58,16 +56,14 @@ export function ProjectTags({ project }: ProjectTagsProps) {
       ) : null}
       {project.topics.length > 0 ? (
         <div>
-          <p id={topicsLabelId} className="mb-1.5 font-medium">
-            Topics
-          </p>
-          <ul className="chip-list" aria-labelledby={topicsLabelId}>
+          <ul className="chip-list" aria-label="Topics">
             {project.topics.map((topic) => (
               <li key={topic}>
                 <Link
                   className="chip chip-link"
-                  href={`/projects?topic=${encodeURIComponent(topic)}`}
+                  href={route("projects", {}, { query: { topic } })}
                 >
+                  <span aria-hidden="true">#</span>
                   {topic}
                 </Link>
               </li>
