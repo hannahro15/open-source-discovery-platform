@@ -72,9 +72,10 @@ export function ProjectCard({ project }: { project: Project }) {
                 <li key={topic}>
                   <Link
                     href={route("projects", {}, { query: { topic } })}
-                    className={`${linkClassName} ${pillClassName} bg-chip-background text-chip-foreground`}
+                    className="chip chip-link"
                   >
-                    #{topic}
+                    <span aria-hidden="true">#</span>
+                    {topic}
                   </Link>
                 </li>
               ))}
