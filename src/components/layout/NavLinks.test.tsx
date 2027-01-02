@@ -21,4 +21,16 @@ describe("NavLinks", () => {
       "aria-current",
     );
   });
+
+  it("marks only Submit a project on /projects/submit", () => {
+    vi.mocked(usePathname).mockReturnValue("/projects/submit");
+    render(<NavLinks linkClassName="" />);
+
+    expect(
+      screen.getByRole("link", { name: "Submit a project" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
 });
