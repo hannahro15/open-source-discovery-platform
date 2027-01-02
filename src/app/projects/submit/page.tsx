@@ -43,8 +43,8 @@ export default function SubmitProject() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
-          <aside className="rounded-xl border border-border p-6 text-sm text-muted md:order-last">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
+          <aside className="rounded-xl border border-border p-6 text-sm text-muted lg:order-last">
             <ListingRequirements />
           </aside>
           <div className="rounded-xl border border-border bg-card p-6 md:p-8">
