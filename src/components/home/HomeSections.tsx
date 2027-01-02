@@ -10,7 +10,7 @@ import { headingClassName, LatestIssues } from "../LatestIssues";
 
 const guides = [
   {
-    title: "Looking to contribute",
+    title: "Looking to contribute?",
     steps: [
       "Browse the projects.",
       "Pick one that fits you.",
@@ -30,11 +30,11 @@ const guides = [
 const problems = [
   {
     title: "Small projects get overlooked",
-    text: "Small open source projects often struggle to get noticed, because the big, popular ones take most of the attention.",
+    text: "The big, popular ones take most of the attention, even when a small project would welcome the help far more.",
   },
   {
     title: "Newcomers don’t know where to begin",
-    text: "At the same time, people who want to start contributing often don’t know where to begin.",
+    text: "Popular projects can feel daunting, and it's hard to tell which ones have a good first task for someone new.",
   },
 ];
 
