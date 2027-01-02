@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NewTabLink } from "@/components/NewTabLink";
 import {
   contributingGuideUrl,
   feedAlternates,
@@ -110,9 +111,9 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">How do I change, remove or report a listing?</h2>
           <p>
-            <a className="link" href={listingIssueUrl}>
+            <NewTabLink className="link" href={listingIssueUrl}>
               Open a GitHub listing issue
-            </a>
+            </NewTabLink>
             , saying which project it is and what should change, or which rule
             it breaks.
           </p>
@@ -148,13 +149,13 @@ export default function FaqPage() {
           <h2 className="mt-0">Can I help build this site?</h2>
           <p>
             Yes! Read the{" "}
-            <a className="link" href={contributingGuideUrl}>
+            <NewTabLink className="link" href={contributingGuideUrl}>
               contributing guide
-            </a>{" "}
+            </NewTabLink>{" "}
             and pick one of the site&apos;s{" "}
-            <a className="link" href={goodFirstIssuesUrl}>
+            <NewTabLink className="link" href={goodFirstIssuesUrl}>
               good first issues
-            </a>
+            </NewTabLink>
             .
           </p>
         </section>
@@ -162,13 +163,13 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">How do I get in touch?</h2>
           <p>
-            <a className="link" href={`${repoUrl}/issues/new/choose`}>
+            <NewTabLink className="link" href={`${repoUrl}/issues/new/choose`}>
               Open an issue in the site&apos;s GitHub repository
-            </a>
+            </NewTabLink>
             . Without a GitHub account, go to{" "}
-            <a className="link" href={maintainerUrl}>
+            <NewTabLink className="link" href={maintainerUrl}>
               github.com/hannahro15
-            </a>
+            </NewTabLink>
             , which links to LinkedIn.
           </p>
         </section>
@@ -189,9 +190,9 @@ export default function FaqPage() {
         <p className="mb-4">
           Sponsoring doesn&apos;t affect which projects are listed.
         </p>
-        <a className="btn" href="https://github.com/sponsors/hannahro15">
+        <NewTabLink className="btn" href="https://github.com/sponsors/hannahro15">
           Sponsor hannahro15
-        </a>
+        </NewTabLink>
       </section>
     </div>
   );
