@@ -177,7 +177,7 @@ export function ProjectFilters({
       {/* On desktop its children are cells of the form's own grid. */}
       <div
         id="project-filter-panel"
-        className={`${isOpen ? "grid" : "hidden"} gap-4 transition duration-200 motion-reduce:transition-none md:contents starting:-translate-y-2 starting:opacity-0`}
+        className={`${isOpen ? "grid" : "hidden"} gap-4 md:contents`}
       >
         <FilterSelect
           id="project-filter-language"

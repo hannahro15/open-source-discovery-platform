@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { NewTabLink } from "@/components/NewTabLink";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { ProjectsBrowser } from "@/components/projects/ProjectsBrowser";
@@ -46,10 +47,10 @@ function ProjectsFallback({
   return (
     <>
       <ProjectFilters disabled languages={languages} />
-      <p className="mt-4 text-sm text-muted">
+      <p className="mt-5 text-sm font-medium text-foreground">
         {projects.length} {projects.length === 1 ? "project" : "projects"} found
       </p>
-      <div className="mt-8">
+      <div className="mt-6">
         <ProjectList projects={projects} />
       </div>
     </>
@@ -110,9 +111,14 @@ export default async function Projects() {
           <div className="mt-8 rounded-lg border border-border bg-card p-4 text-muted">
             <p>
               Is your project listed?{" "}
-              <a href={listingIssueUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Change or remove it</a>
+              <NewTabLink href={listingIssueUrl} className="link">
+                Change or remove it
+              </NewTabLink>
               {" · "}
-              <a href={listingIssueUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Report a listing (opens GitHub)</a>
+              <NewTabLink href={listingIssueUrl} className="link">
+                Report a listing
+              </NewTabLink>{" "}
+              (opens GitHub)
             </p>
             <Link href={route("projects.submit")} className="btn-outline mt-4 inline-flex">Submit a project</Link>
           </div>
