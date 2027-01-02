@@ -69,7 +69,7 @@ export function LatestIssues({
             }) => (
               <li
                 key={url}
-                className="flex gap-3 px-4 py-3 transition-colors hover:bg-project-band motion-reduce:transition-none"
+                className="flex gap-3 px-4 py-3"
               >
                 <IssueOpenIcon className="mt-1 size-4 shrink-0 text-primary" />
                 <div className="min-w-0 flex-1">
@@ -110,9 +110,19 @@ export function LatestIssues({
                       {project.name}
                     </Link>
                     <span aria-hidden="true">·</span>
-                    {number ? <span>#{number}</span> : null}
+                    {number ? (
+                      <>
+                        <span>#{number}</span>
+                        <span aria-hidden="true">·</span>
+                      </>
+                    ) : null}
                     <RelativeDate date={createdAt} prefix="Opened " />
-                    {author ? <span>by {author}</span> : null}
+                    {author ? (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>by {author}</span>
+                      </>
+                    ) : null}
                   </p>
                 </div>
                 {comments > 0 && (
