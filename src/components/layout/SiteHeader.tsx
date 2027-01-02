@@ -50,7 +50,9 @@ export function SiteHeader() {
             <NavLinks linkClassName={linkClassName} />
           </Suspense>
         </nav>
-        <MobileMenu linkClassName={linkClassName} />
+        <Suspense>
+          <MobileMenu linkClassName={linkClassName} />
+        </Suspense>
       </div>
     </header>
   );
