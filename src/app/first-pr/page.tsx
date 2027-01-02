@@ -121,7 +121,7 @@ export default function NewToOpenSourcePage() {
                   )}
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary bg-primary/10 text-sm font-semibold text-primary"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
                   >
                     {index + 1}
                   </span>
