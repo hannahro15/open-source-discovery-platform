@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { feedAlternates, sharedOpenGraph } from "@/lib/site";
@@ -160,11 +161,18 @@ export default function NewToOpenSourcePage() {
               <li key={href}>
                 <a
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`${cardClassName} group flex h-full flex-col gap-2 p-6 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`}
                 >
                   <span className="text-sm text-muted">{source}</span>
                   <span className="font-semibold text-link group-hover:underline">
-                    {title}
+                    {title}{" "}
+                    <span className="sr-only">(opens in a new tab)</span>
+                    <ExternalLink
+                      className="inline size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
                   </span>
                 </a>
               </li>

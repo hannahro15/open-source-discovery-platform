@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NewTabLink } from "@/components/NewTabLink";
 import { ListingRequirements } from "@/components/submit/ListingRequirements";
 import { feedAlternates, listingIssueUrl, sharedOpenGraph } from "@/lib/site";
 
@@ -66,25 +67,25 @@ export default function Guidelines() {
       <p>
         Maintainers can ask for their listing to be changed or removed,
         including a change to its description, by{" "}
-        <a className="link" href={listingIssueUrl}>
+        <NewTabLink className="link" href={listingIssueUrl}>
           opening a GitHub issue
-        </a>
+        </NewTabLink>
         , saying which project and what should change.
       </p>
       <p>
         Anyone can report a project that breaks these rules by{" "}
-        <a className="link" href={listingIssueUrl}>
+        <NewTabLink className="link" href={listingIssueUrl}>
           opening a GitHub issue
-        </a>
+        </NewTabLink>
         , saying which project and which rule it breaks.
       </p>
 
       <h2>If a project breaks these rules</h2>
       <p>
         It is removed from the site. Its maintainer can{" "}
-        <a className="link" href={listingIssueUrl}>
+        <NewTabLink className="link" href={listingIssueUrl}>
           open a GitHub issue
-        </a>{" "}
+        </NewTabLink>{" "}
         to ask what happened and what would need to change before it can be
         listed again.
       </p>

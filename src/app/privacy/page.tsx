@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NewTabLink } from "@/components/NewTabLink";
 import {
   feedAlternates,
   listingIssueUrl,
@@ -41,14 +42,14 @@ export default function Privacy() {
       <h2>Who runs this site</h2>
       <p>
         This site is run from the UK by{" "}
-        <a className="link" href={maintainerUrl}>
+        <NewTabLink className="link" href={maintainerUrl}>
           hannahro15
-        </a>
+        </NewTabLink>
         , who decides how the information described here is used. For a privacy
         question or request, use the contact links on that GitHub profile, or{" "}
-        <a className="link" href={`${repoUrl}/issues/new/choose`}>
+        <NewTabLink className="link" href={`${repoUrl}/issues/new/choose`}>
           open a GitHub issue
-        </a>
+        </NewTabLink>
         . GitHub issues are public, so please don&apos;t put private details in
         one.
       </p>
@@ -124,16 +125,22 @@ export default function Privacy() {
         <li>
           <strong>Formspree</strong> receives form submissions and passes them
           to the site owner by email. Read{" "}
-          <a className="link" href="https://formspree.io/legal/privacy-policy/">
+          <NewTabLink
+            className="link"
+            href="https://formspree.io/legal/privacy-policy/"
+          >
             Formspree&apos;s privacy policy
-          </a>
+          </NewTabLink>
           .
         </li>
         <li>
           <strong>Vercel</strong> hosts the site. Read{" "}
-          <a className="link" href="https://vercel.com/legal/privacy-notice">
+          <NewTabLink
+            className="link"
+            href="https://vercel.com/legal/privacy-notice"
+          >
             Vercel&apos;s privacy notice
-          </a>
+          </NewTabLink>
           .
         </li>
       </ul>
@@ -156,9 +163,9 @@ export default function Privacy() {
         <li>
           <strong>Listings</strong> stay on the site until they are removed.
           Maintainers can{" "}
-          <a className="link" href={listingIssueUrl}>
+          <NewTabLink className="link" href={listingIssueUrl}>
             ask for a change or removal
-          </a>{" "}
+          </NewTabLink>{" "}
           at any time.
         </li>
         <li>
@@ -199,9 +206,12 @@ export default function Privacy() {
       </p>
       <p>
         If you&apos;re unhappy with how your information is handled, you can{" "}
-        <a className="link" href="https://ico.org.uk/make-a-complaint/">
+        <NewTabLink
+          className="link"
+          href="https://ico.org.uk/make-a-complaint/"
+        >
           complain to the Information Commissioner&apos;s Office (ICO)
-        </a>
+        </NewTabLink>
         , the UK&apos;s data protection regulator.
       </p>
 
