@@ -61,11 +61,11 @@ export function BeforeYouStart({
           <li key={index} className="flex gap-4 py-4">
             <span
               aria-hidden="true"
-              className="grid size-6 shrink-0 place-items-center rounded-full bg-chip-background text-xs font-semibold text-chip-foreground"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
             >
               {index + 1}
             </span>
-            <span className="min-w-0">{step}</span>
+            <span className="min-w-0 pt-1">{step}</span>
           </li>
         ))}
       </ol>

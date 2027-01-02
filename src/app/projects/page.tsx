@@ -108,7 +108,7 @@ export default async function Projects() {
               topics={topics}
             />
           </Suspense>
-          <div className="mt-8 rounded-lg border border-border bg-card p-4 text-muted">
+          <div className="mt-8 rounded-xl border border-border bg-card p-4 text-muted">
             <p>
               Is your project listed?{" "}
               <NewTabLink href={listingIssueUrl} className="link">

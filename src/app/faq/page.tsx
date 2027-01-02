@@ -36,7 +36,7 @@ export default function FaqPage() {
         </p>
       </div>
 
-      <div className="mx-auto max-w-2xl divide-y divide-border rounded-lg border border-border bg-card px-6">
+      <div className="mx-auto max-w-2xl divide-y divide-border rounded-xl border border-border bg-card px-6">
         <section className="py-6">
           <h2 className="mt-0">What is this site?</h2>
           <p>
@@ -176,7 +176,7 @@ export default function FaqPage() {
 
       <section
         id="support"
-        className="mx-auto mt-8 max-w-2xl rounded-lg border border-border bg-card p-6"
+        className="mx-auto mt-8 max-w-2xl rounded-xl border border-border bg-card p-6"
       >
         <h2 className="mt-0">Support hannahro15&apos;s open source work</h2>
         <p className="mb-3">
