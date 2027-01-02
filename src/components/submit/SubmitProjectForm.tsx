@@ -119,7 +119,6 @@ export function SubmitProjectForm() {
         </p>
         <Input
           id="name"
-          placeholder="My Awesome Project"
           type="text"
           name="name"
           required
@@ -138,7 +137,6 @@ export function SubmitProjectForm() {
         </p>
         <Input
           id="repoUrl"
-          placeholder="https://github.com/owner/repo"
           type="url"
           name="repoUrl"
           required
@@ -158,7 +156,6 @@ export function SubmitProjectForm() {
         </p>
         <Textarea
           id="description"
-          placeholder="A command-line tool that helps you…"
           name="description"
           rows={4}
           required
@@ -208,7 +205,6 @@ export function SubmitProjectForm() {
         </p>
         <Input
           id="topics"
-          placeholder="game, music, education"
           type="text"
           name="topics"
           autoComplete="off"
