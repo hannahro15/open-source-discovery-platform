@@ -13,7 +13,7 @@ const linkClassName = `${focusClassName} rounded px-2 py-1 text-surface-foregrou
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-surface-border bg-surface py-2 text-surface-foreground noscript:static">
+    <header className="relative z-40 border-b border-surface-border bg-surface py-2 text-surface-foreground">
       <a
         href="#main"
         className={`${focusClassName} sr-only rounded bg-surface-accent font-medium text-surface focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2`}

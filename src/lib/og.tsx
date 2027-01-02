@@ -9,6 +9,30 @@ export function clampOgText(text: string, maxLength: number): string {
   return `${text.slice(0, maxLength - 1).trimEnd()}…`;
 }
 
+// Satori lays out each text run as one flex item, so a heading made of several runs does not wrap
+// between them (#442). Each word gets its own item, and the heading wraps between words.
+export function splitHighlightedTitle(
+  title: string,
+  highlight?: string,
+): { word: string; highlighted: boolean }[] | null {
+  if (!highlight || !title.includes(highlight)) {
+    return null;
+  }
+
+  const start = title.indexOf(highlight);
+  const words = (text: string, highlighted: boolean) =>
+    text
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => ({ word, highlighted }));
+
+  return [
+    ...words(title.slice(0, start), false),
+    ...words(highlight, true),
+    ...words(title.slice(start + highlight.length), false),
+  ];
+}
+
 export function OpenGraphImageLayout({
   title,
   description,
@@ -24,6 +48,8 @@ export function OpenGraphImageLayout({
   tags?: string[];
   highlight?: string;
 }) {
+  const highlightedWords = splitHighlightedTitle(title, highlight);
+
   return (
     <div
       style={{
@@ -79,17 +105,19 @@ export function OpenGraphImageLayout({
           maxHeight: 160,
           flexShrink: 0,
           overflow: "hidden",
+          ...(highlightedWords ? { flexWrap: "wrap", columnGap: 16 } : {}),
         }}
       >
-        {highlight && title.includes(highlight) ? (
-          <>
-            {title.slice(0, title.indexOf(highlight))}
-            <span style={{ color: "#2dd4bf" }}>{highlight}</span>
-            {title.slice(title.indexOf(highlight) + highlight.length)}
-          </>
-        ) : (
-          clampOgText(title, 60)
-        )}
+        {highlightedWords
+          ? highlightedWords.map(({ word, highlighted }, index) => (
+              <span
+                key={index}
+                style={highlighted ? { color: "#2dd4bf" } : undefined}
+              >
+                {word}
+              </span>
+            ))
+          : clampOgText(title, 60)}
       </div>
       <div
         style={{
