@@ -136,7 +136,7 @@ export default function NewToOpenSourcePage() {
             </ol>
           </section>
 
-          <aside aria-labelledby="terms-title" className="lg:sticky lg:top-28">
+          <aside aria-labelledby="terms-title" className="lg:sticky lg:top-8">
             <h2 id="terms-title" className="mt-0 mb-5">
               Words you&apos;ll see
             </h2>
