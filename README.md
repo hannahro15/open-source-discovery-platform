@@ -2,7 +2,11 @@
 
 An open source platform where maintainers list projects that need help, and developers find projects and beginner-friendly issues to contribute to.
 
-![Screenshot of the redesigned home page of Open Source Discovery Platform](.github/screenshots/home.png)
+![Screenshot of the Open Source Discovery Platform home page at desktop size](.github/screenshots/home.png)
+
+![Screenshot of the Open Source Discovery Platform projects page at desktop size](.github/screenshots/projects.png)
+
+<img src=".github/screenshots/phone.png" alt="Screenshot of the Open Source Discovery Platform projects page on a mobile phone" width="250">
 
 **Live site:** https://open-source-discovery-platform.vercel.app
 
