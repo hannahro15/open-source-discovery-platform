@@ -124,7 +124,7 @@ export async function ProjectDetails({
 
         <aside
           aria-label="At a glance"
-          className="rounded-xl border border-border bg-card p-5 shadow-sm md:sticky md:top-24"
+          className="rounded-xl border border-border bg-card p-5 shadow-sm md:sticky md:top-8"
         >
           <h2 className="m-0 text-base font-semibold text-heading">
             At a glance

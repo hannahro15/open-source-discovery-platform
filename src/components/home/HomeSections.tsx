@@ -120,7 +120,7 @@ export function HomeSections({ issues, projectCount }: HomeSectionsProps) {
       <Reveal
         id="why-this-exists"
         aria-labelledby="why-heading"
-        className="scroll-mt-28 text-center"
+        className="scroll-mt-8 text-center"
       >
         <h2 id="why-heading" className={`${headingClassName} hw-rise`}>
           Why this site exists
