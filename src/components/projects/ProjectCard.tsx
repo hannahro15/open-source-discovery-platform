@@ -14,7 +14,7 @@ const linkClassName =
   "rounded underline-offset-4 hover:text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 const pillClassName =
-  "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs";
+  "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs wrap-anywhere";
 
 export function ProjectCard({ project }: { project: Project }) {
   const { owner } = getRepoDetails(project.repoUrl);
