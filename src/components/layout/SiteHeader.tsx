@@ -30,7 +30,7 @@ export function SiteHeader() {
             alt=""
             width={32}
             height={32}
-            className="shrink-0"
+            className="shrink-0 rounded-[7px] ring-1 ring-surface-accent"
           />
           <span className="min-w-0 [overflow-wrap:anywhere]">{siteName}</span>
         </Link>
