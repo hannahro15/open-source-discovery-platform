@@ -10,7 +10,7 @@ import type { LatestIssue } from "@/lib/github";
 import { getProjectPath } from "@/lib/projectHelpers";
 
 export const headingClassName =
-  "m-0 scroll-mt-8 text-center text-[min(2rem,10vw)] font-semibold text-heading";
+  "m-0 scroll-mt-8 text-center text-[min(1.625rem,12.5vw)] font-semibold text-heading md:text-[2rem]";
 
 const linkClassName =
   "rounded underline-offset-4 hover:text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
