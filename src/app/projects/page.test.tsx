@@ -45,12 +45,12 @@ describe("projects page loading fallback", () => {
     const count = screen.getByText(
       `${projects.length} ${projects.length === 1 ? "project" : "projects"} found`,
     );
-    expect(count).toHaveClass("mt-4");
+    expect(count).toHaveClass("mt-5");
 
     // The cards are already there, under the same gap ProjectsBrowser uses.
     const firstCard = screen.getByRole("link", { name: projects[0].name });
     expect(firstCard).toBeInTheDocument();
-    expect(firstCard.closest("ul")?.parentElement).toHaveClass("mt-8");
+    expect(firstCard.closest("ul")?.parentElement).toHaveClass("mt-6");
     // With what GitHub says about each project.
     expect(screen.getAllByText("MIT")).toHaveLength(projects.length);
     expect(screen.getAllByTitle("28 December 2026")).toHaveLength(
